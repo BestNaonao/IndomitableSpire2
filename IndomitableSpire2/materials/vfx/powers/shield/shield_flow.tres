@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://IndomitableSpire2/shaders/vfx/powers/shield/shield_flow.gdshader" id="1_flow"]
+[ext_resource type="Texture2D" path="res://IndomitableSpire2/images/vfx/powers/shield/hudun02.png" id="2_spectrum"]
+
+[resource]
+shader = ExtResource("1_flow")
+shader_parameter/spectrum = ExtResource("2_spectrum")
