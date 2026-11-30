@@ -16,19 +16,21 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0.65, 1, 1, 1, 0)
 [node name="IndomitableMagicShield" type="Node2D"]
 script = ExtResource("1_shield")
 
-[node name="Shell" type="Sprite2D" parent="."]
+[node name="Artwork" type="Node2D" parent="."]
+
+[node name="Shell" type="Sprite2D" parent="Artwork"]
 texture = ExtResource("2_shell")
 offset = Vector2(-2, -4)
 
-[node name="Iridescence" type="Sprite2D" parent="."]
+[node name="Iridescence" type="Sprite2D" parent="Artwork"]
 material = ExtResource("4_flow")
 texture = ExtResource("3_rim")
 offset = Vector2(-2, -4)
 
-[node name="RimStars" type="CPUParticles2D" parent="."]
+[node name="RimStars" type="CPUParticles2D" parent="Artwork"]
 material = SubResource("StarAdd")
 texture = ExtResource("5_star")
-amount = 11
+amount = 1
 lifetime = 1.1
 preprocess = 1.1
 local_coords = true

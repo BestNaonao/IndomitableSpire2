@@ -1,4 +1,5 @@
 using Godot;
+using IndomitableSpire2.IndomitableSpire2Code.Powers;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -6,6 +7,8 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 using MegaCrit.Sts2.Core.TestSupport;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Nodes.Vfx.Powers;
@@ -17,20 +20,34 @@ public partial class NShieldVfx : Node2D
     private const float RimRadius = 105f;
     // 扩大半径的像素数，负值表示缩小。
     private const float Margin = 15f;
+    private const double TransitionSeconds = 0.5;
+    
+    private static double TransitionDuration => SaveManager.Instance.PrefsSave.FastMode switch
+    {
+        FastModeType.Fast => TransitionSeconds / 2,
+        FastModeType.Instant => 0,
+        _ => TransitionSeconds
+    };
     
     private NCreature? _target;
     private NHealthBar? _healthBar;
     private readonly Vector2[] _previousCorners = new Vector2[8]; // 用于缓存上一帧计算出的角点坐标
     private int _previousCount; // 上一帧的有效角点数
+    private ShieldPower? _power;
+    private CpuParticles2D _stars = null!; // 缓存粒子节点
+    private Tween? _transition; // 缓存当前的 Tween 动画对象，用于在需要时提前终止（Kill）。
+    private bool _dismissing; // 防重入标志位，防止 Dismiss 被多次调用导致动画冲突或重复销毁。
     
     public static NShieldVfx? Create(Creature owner)
     {
-        if (TestMode.IsOn || NCombatRoom.Instance?.GetCreatureNode(owner) is not { } target)
+        if (TestMode.IsOn || NCombatRoom.Instance?.GetCreatureNode(owner) is not { } target
+            || owner.GetPower<ShieldPower>() is not { } power)
             return null;
-        // 先销毁目标节点挂载的旧实例，也防止特效叠加和内存泄漏。
+        // 重获护盾时由新实例接管，旧实例立即销毁，不等待淡出延迟。
         foreach (var previous in target.GetChildren().OfType<NShieldVfx>())
-            previous.Dismiss();
+            previous.Finish();
         var vfx = PreloadManager.Cache.GetScene(ScenePath).Instantiate<NShieldVfx>();
+        vfx._power = power;
         target.AddChildSafely(vfx);
         target.MoveChildSafely(vfx, 1); // 确保护盾渲染在生物本体之上
         return vfx;
@@ -39,7 +56,7 @@ public partial class NShieldVfx : Node2D
     public override void _Ready()
     {
         _target = GetParent() as NCreature;
-        if (_target == null)
+        if (_target == null || _power == null || _dismissing)
         {
             SetProcess(false);
             return;
@@ -48,12 +65,28 @@ public partial class NShieldVfx : Node2D
         _target.Entity.Died += OnOwnerDied; // 订阅目标死亡事件，确保在这些情况下特效能被及时清理。
         CombatManager.Instance.CombatEnded += OnCombatEnded; // 订阅战斗结束事件
         FitToTarget();
+        var artwork = GetNode<Node2D>("Artwork");
+        _stars = artwork.GetNode<CpuParticles2D>("RimStars");
+        _power.DisplayAmountChanged += UpdateStars; // 护盾能力减少时更新星星的数量
+        // PowerCmd 在 Removed 与 AfterRemoved 之间可能等待；在层数实际移除时开始淡出。
+        _power.Removed += Dismiss;
+        UpdateStars(); // 初始化星星数量
+        var duration = TransitionDuration;
+        if (duration <= 0) return;
+        artwork.Scale = Vector2.One * 0.5f;
+        _transition = CreateTween().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out); // 三次缓出过渡
+        _transition.TweenProperty(artwork, "scale", Vector2.One, duration); // 平滑地从 50% 缓出放大到 100%
     }
     
     public override void _Process(double delta) => FitToTarget();
     
     public override void _ExitTree()
     {
+        if (_power != null)
+        {
+            _power.DisplayAmountChanged -= UpdateStars;
+            _power.Removed -= Dismiss;
+        }
         if (_target == null) return;
         _target.Entity.Died -= OnOwnerDied;
         CombatManager.Instance.CombatEnded -= OnCombatEnded;
@@ -61,9 +94,36 @@ public partial class NShieldVfx : Node2D
     
     public void Dismiss()
     {
+        if (_dismissing) return; // 防重入保护
+        _dismissing = true;
+        _transition?.Kill(); // 正在播放入场动画，则立刻终止它
+        var duration = TransitionDuration;
+        if (!IsInsideTree() || duration == 0)
+        {
+            Finish(); // 不在场景树中或者即时模式下，立刻销毁
+            return;
+        }
+        _transition = CreateTween().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out); // 三次缓出过渡
+        _transition.TweenProperty(this, "modulate:a", 0f, duration); // 整体透明度平滑降低至 0
+        _transition.TweenCallback(Callable.From(Finish)); // 动画结束后调用 Finish
+    }
+    
+    private void Finish()
+    {
+        _dismissing = true;
         Hide();
         SetProcess(false);
         this.QueueFreeSafely();
+    }
+    
+    private void UpdateStars()
+    {
+        // 层数归零时保留最后一批星芒，随盾面一起淡出。
+        if (_dismissing || _power is not { Amount: > 0 } power) return;
+        var count = Math.Max(1, (int)Math.Ceiling(10 * Math.Log10(power.Amount)));
+        if (_stars.Amount == count) return; // 数量未变则跳过
+        _stars.Amount = count;
+        _stars.Restart(); // 重新预热一个粒子周期，让新的星群立即可见。
     }
     
     private void OnOwnerDied(Creature owner) => Dismiss();
