@@ -1,11 +1,13 @@
 ﻿using IndomitableSpire2.IndomitableSpire2Code.Abstracts;
 using IndomitableSpire2.IndomitableSpire2Code.Enums;
 using IndomitableSpire2.IndomitableSpire2Code.Hooks;
+using IndomitableSpire2.IndomitableSpire2Code.Nodes.Vfx.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Powers;
@@ -14,6 +16,14 @@ public sealed class ShieldPower : IndomitablePower, IBlockRetentionProvider, IAf
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+    
+    private NShieldVfx? _vfx;
+    
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        if (!_vfx.IsValid()) _vfx = NShieldVfx.Create(Owner);
+        return Task.CompletedTask;
+    }
     
     // 监听受伤：当本体受到伤害且该伤害被格挡吸收时，扣除等量的护盾层数
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, 
@@ -51,6 +61,8 @@ public sealed class ShieldPower : IndomitablePower, IBlockRetentionProvider, IAf
     // 当护盾层数跌至 0，被引擎彻底移除时触发
     public override async Task AfterRemoved(Creature owner)
     {
+        if (_vfx.IsValid()) _vfx!.Dismiss();
+        _vfx = null;
         // 只有层数耗尽才是“破碎”；驱散、死亡等仍有正层数的移除不广播。如果使用卡牌移除，请务必使用 PowerCmd.ModifyAmount。
         if (Amount <= 0) await CustomHook.AfterShieldBroken(owner);
         await base.AfterRemoved(owner); // 调用基类方法保证底层逻辑完整
