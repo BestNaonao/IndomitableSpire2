@@ -1,5 +1,8 @@
 {
   "INDOMITABLESPIRE2.mod_title": "IndomitableSpire2",
+  "INDOMITABLESPIRE2-PRESENTATION_SECTION.title": "UI, audio, and visuals",
+  "INDOMITABLESPIRE2-GAMEPLAY_PREFERENCES_SECTION.title": "Gameplay preferences",
+  "INDOMITABLESPIRE2-RUN_CONTENT_SECTION.title": "Run content",
   "INDOMITABLESPIRE2-PLAY_DIALOGUE.title": "Play special card dialogue",
   "INDOMITABLESPIRE2-PLAY_DIALOGUE.hover.desc": "[gold]When disabled:[/gold] dialogue bubbles triggered by Indomitable card presentations will not be shown.",
   "INDOMITABLESPIRE2-PLAY_SOUND_EFFECTS.title": "Play special card audio",
@@ -25,5 +28,9 @@
   "INDOMITABLESPIRE2-LUCKY_BAG_RELIC_RULE.SkipAndReturn": "Allow skipping and return",
   "INDOMITABLESPIRE2-LUCKY_BAG_RELIC_RULE.SkipAndDestroy": "Allow skipping and destroy",
   "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.title": "Confirm Vacation Proposal room changes",
-  "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.hover.desc": "[gold]On:[/gold] Show a confirmation before submitting the change.\n[gold]Off:[/gold] Clicking an eligible room submits the change immediately.\nOnly affects your local interface."
+  "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.hover.desc": "[gold]On:[/gold] Show a confirmation before submitting the change.\n[gold]Off:[/gold] Clicking an eligible room submits the change immediately.\nOnly affects your local interface.",
+  "INDOMITABLESPIRE2-ENABLE_IMPLACABLE.title": "Enable Implacable",
+  "INDOMITABLESPIRE2-ENABLE_IMPLACABLE.hover.desc": "Implacable can appear as an Ancient in Hive or Glory. This setting is fixed when a new run starts. In multiplayer, the host chooses for everyone.",
+  "INDOMITABLESPIRE2-ENABLE_HYDRANGEA_TEA_PARTY.title": "Enable Hydrangea Tea Party",
+  "INDOMITABLESPIRE2-ENABLE_HYDRANGEA_TEA_PARTY.hover.desc": "Hydrangea Tea Party can appear when at least one player is Indomitable. This setting is fixed when a new run starts. In multiplayer, the host chooses for everyone."
 }

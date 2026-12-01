@@ -1,5 +1,8 @@
 {
   "INDOMITABLESPIRE2.mod_title": "IndomitableSpire2",
+  "INDOMITABLESPIRE2-PRESENTATION_SECTION.title": "UI・音声・演出",
+  "INDOMITABLESPIRE2-GAMEPLAY_PREFERENCES_SECTION.title": "プレイ設定",
+  "INDOMITABLESPIRE2-RUN_CONTENT_SECTION.title": "出現コンテンツ",
   "INDOMITABLESPIRE2-PLAY_DIALOGUE.title": "カードの専用台詞を再生",
   "INDOMITABLESPIRE2-PLAY_DIALOGUE.hover.desc": "[gold]無効の場合：[/gold]インドミタブルのカード演出による台詞の吹き出しが表示されなくなります。",
   "INDOMITABLESPIRE2-PLAY_SOUND_EFFECTS.title": "カードの専用音声を再生",
@@ -25,5 +28,9 @@
   "INDOMITABLESPIRE2-LUCKY_BAG_RELIC_RULE.SkipAndReturn": "スキップして戻す",
   "INDOMITABLESPIRE2-LUCKY_BAG_RELIC_RULE.SkipAndDestroy": "スキップして破棄",
   "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.title": "休暇企画書で部屋を変更する前に確認",
-  "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.hover.desc": "[gold]オン：[/gold]確認画面を表示し、確定時に変更を送信する。\n[gold]オフ：[/gold]選択可能な部屋をクリックすると、すぐに変更を送信する。\n自分の操作画面にのみ適用される。"
+  "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.hover.desc": "[gold]オン：[/gold]確認画面を表示し、確定時に変更を送信する。\n[gold]オフ：[/gold]選択可能な部屋をクリックすると、すぐに変更を送信する。\n自分の操作画面にのみ適用される。",
+  "INDOMITABLESPIRE2-ENABLE_IMPLACABLE.title": "エンシェント「インプラカブル」を有効にする",
+  "INDOMITABLESPIRE2-ENABLE_IMPLACABLE.hover.desc": "魔窟や栄光の路でインプラカブルに出会えるようになります。設定はラン開始時に固定され、マルチプレイではホストの設定が全員に適用されます。",
+  "INDOMITABLESPIRE2-ENABLE_HYDRANGEA_TEA_PARTY.title": "イベント「紫陽花のお茶会」を有効にする",
+  "INDOMITABLESPIRE2-ENABLE_HYDRANGEA_TEA_PARTY.hover.desc": "パーティーにインドミタブルがいると、紫陽花のお茶会が出現します。設定はラン開始時に固定され、マルチプレイではホストの設定が全員に適用されます。"
 }

@@ -1,5 +1,8 @@
 {
   "INDOMITABLESPIRE2.mod_title": "IndomitableSpire2",
+  "INDOMITABLESPIRE2-PRESENTATION_SECTION.title": "UI 音画美术",
+  "INDOMITABLESPIRE2-GAMEPLAY_PREFERENCES_SECTION.title": "游戏体验优化",
+  "INDOMITABLESPIRE2-RUN_CONTENT_SECTION.title": "游戏内容启用",
   "INDOMITABLESPIRE2-PLAY_DIALOGUE.title": "播放卡牌特殊对话",
   "INDOMITABLESPIRE2-PLAY_DIALOGUE.hover.desc": "[gold]关闭后：[/gold]通过不挠卡牌表现播放的对话气泡将不会显示。",
   "INDOMITABLESPIRE2-PLAY_SOUND_EFFECTS.title": "播放卡牌特殊音效",
@@ -25,5 +28,9 @@
   "INDOMITABLESPIRE2-LUCKY_BAG_RELIC_RULE.SkipAndReturn": "可跳过并放回",
   "INDOMITABLESPIRE2-LUCKY_BAG_RELIC_RULE.SkipAndDestroy": "可跳过并销毁",
   "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.title": "休假计划书变化房间前确认",
-  "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.hover.desc": "[gold]开启后：[/gold]选择房间后先显示确认框，确认才提交变化。\n[gold]关闭后：[/gold]点击可选房间即提交变化。\n仅影响本机的操作界面。"
+  "INDOMITABLESPIRE2-CONFIRM_VACATION_PROPOSAL.hover.desc": "[gold]开启后：[/gold]选择房间后先显示确认框，确认才提交变化。\n[gold]关闭后：[/gold]点击可选房间即提交变化。\n仅影响本机的操作界面。",
+  "INDOMITABLESPIRE2-ENABLE_IMPLACABLE.title": "启用先古之民「怨仇」",
+  "INDOMITABLESPIRE2-ENABLE_IMPLACABLE.hover.desc": "开启后，怨仇有机会在「巢穴」或「荣耀」作为先古之民出现。设置在新局开始时锁定，多人游戏全队采用房主的设置。",
+  "INDOMITABLESPIRE2-ENABLE_HYDRANGEA_TEA_PARTY.title": "启用事件「紫阳花茶会」",
+  "INDOMITABLESPIRE2-ENABLE_HYDRANGEA_TEA_PARTY.hover.desc": "开启后，队伍中有不挠时可能遇到紫阳花茶会。设置在新局开始时锁定，多人游戏全队采用房主的设置。"
 }
