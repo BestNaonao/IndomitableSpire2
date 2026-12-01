@@ -1,5 +1,7 @@
 using BaseLib.Abstracts;
+using BaseLib.Patches.Content;
 using BaseLib.Utils;
+using IndomitableSpire2.IndomitableSpire2Code.Configuration;
 using IndomitableSpire2.IndomitableSpire2Code.Relics.Ancients;
 using MegaCrit.Sts2.Core.Entities.Ancients;
 using MegaCrit.Sts2.Core.Events;
@@ -10,8 +12,7 @@ using MegaCrit.Sts2.Core.Runs;
 namespace IndomitableSpire2.IndomitableSpire2Code.Events.Ancients;
 
 /// <summary>
-/// 已接入立绘场景与图标的占位先古，目前不参与自然遭遇。
-/// 后续完成玩法、对话和奖励设计后再开放 IsValidForAct。
+/// 怨仇可在启用她的对局中作为 Hive 或 Glory 的先古之民出现。
 /// </summary>
 public sealed class Implacable : CustomAncientModel
 {
@@ -22,7 +23,8 @@ public sealed class Implacable : CustomAncientModel
     ];
     
     public override bool IsValidForAct(ActModel act) => 
-        act.Id == ModelDb.Act<Hive>().Id || act.Id == ModelDb.Act<Glory>().Id;
+        (act.Id == ModelDb.Act<Hive>().Id || act.Id == ModelDb.Act<Glory>().Id) &&
+        (CurrentGeneratingRunState.State is not { } run || RunSettings.For(run).ImplacableEnabled);
     
     protected override OptionPools MakeOptionPools => 
         new(MakePool(ModelDb.RelicPool<ImplacableRelicPool>().AllRelics.ToArray()));

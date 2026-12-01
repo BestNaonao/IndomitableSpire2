@@ -2,6 +2,7 @@ using BaseLib.Abstracts;
 using Godot;
 using IndomitableSpire2.IndomitableSpire2Code.Cards.Others;
 using IndomitableSpire2.IndomitableSpire2Code.Character;
+using IndomitableSpire2.IndomitableSpire2Code.Configuration;
 using IndomitableSpire2.IndomitableSpire2Code.Potions;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Commands;
@@ -96,6 +97,7 @@ public sealed class HydrangeaTeaParty : CustomEventModel
     /// 叙事以不挠为主角；联机时各玩家独立选择，因此要求存在任意玩家是不挠（兼容所有皮肤）。
     /// </summary>
     public override bool IsAllowed(IRunState runState) => 
+        RunSettings.For(runState).HydrangeaTeaPartyEnabled &&
         runState.Players.Any(player => player.Character is Indomitable);
     
     /// <summary>
