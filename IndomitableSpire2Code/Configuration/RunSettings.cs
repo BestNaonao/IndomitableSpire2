@@ -16,8 +16,14 @@ public sealed record RunSettings(
     private static readonly RunSettings LegacyDefaults = new(true, true);
     
     // 全局统一的获取入口，优先从内存快照中获取，如果不存在（如旧存档），则安全降级到默认
-    public static RunSettings For(IRunState run) =>
-        Snapshots.TryGetValue(run, out var settings) ? settings : LegacyDefaults;
+    public static RunSettings For(IRunState run) => For(run, out _);
+    
+    // 在获取快照的基础上，返回是否有对应这局游戏的记录。
+    internal static RunSettings For(IRunState run, out bool hasSnapshot)
+    {
+        hasSnapshot = Snapshots.TryGetValue(run, out var settings);
+        return settings ?? LegacyDefaults;
+    }
     
     // 在开局时捕获一份配置快照
     internal static RunSettings Capture() => new(
