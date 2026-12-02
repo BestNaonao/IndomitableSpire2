@@ -3,7 +3,7 @@ using HarmonyLib;
 using IndomitableSpire2.IndomitableSpire2Code.Events;
 using MegaCrit.Sts2.Core.Models;
 
-namespace IndomitableSpire2.IndomitableSpire2Code.Patches;
+namespace IndomitableSpire2.IndomitableSpire2Code.Patches.Events;
 
 /// <summary>
 /// 为茶会结尾的原版离开按钮提供专属文本，保留原版完成状态、联机同步和打开地图的行为。
