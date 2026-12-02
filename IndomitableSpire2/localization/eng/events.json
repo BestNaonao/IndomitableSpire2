@@ -26,5 +26,9 @@
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.FORMIDABLE_BRANCH.options.HYPNOTIC_POTION.description": "Obtain a [aqua]{HypnoticPotion}[/aqua].",
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.description": "[color=#dee4c0]The teacups are empty. All too soon, it is time to leave.\n\nYou tuck away your gifts and cast a longing glance at the hydrangeas. Such a lovely place for a nap... but the Spire still awaits.\n\nWith a lazy stretch and your sisters' blessings, you reluctantly continue your journey.\n[/color][sine][color=#dee4c0]You can always sleep when you get back...[/color][/sine]",
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.title": "Leave",
-  "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.description": "Move on."
+  "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.description": "Move on.",
+  
+  "TEA_MASTER.pages.INITIAL.options.INDOMITABLE_ROYAL_TEA.title": "Show Him How to Serve Tea",
+  "TEA_MASTER.pages.INITIAL.options.INDOMITABLE_ROYAL_TEA.description": "Lose [red]{HpCost}[/red] HP. [gold]Upgrade[/gold] a random card in your Deck. Gain [blue]{Gold}[/blue] [gold]Gold[/gold].",
+  "TEA_MASTER.pages.INDOMITABLE_ROYAL_TEA.description": "The master raised a disdainful eyebrow when Indomitable took her time ordering. She had already picked out an armchair. Off came her gloves. A lady of the Royal Navy could pour as well as sip. Might she borrow his flame and match her pot against his?\n\nAs the kettle began to sing over the violet flame, she warmed the cups and brewed the black tea she kept for Royal Navy company. At the first hint of sweetness she drained the pot, catching the last drop at the spout. The master took a sip and quietly pushed his own cup aside. How did she make that sweetness linger? She showed him the unfurled leaves. With both hands he offered her a little purse of [gold]gold[/gold] in thanks.\n\nThat pot had quite used up her ambition for the day. Luckily, he was a quick study. Indomitable settled into the armchair and nudged her empty cup half an inch his way."
 }

@@ -26,5 +26,9 @@
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.FORMIDABLE_BRANCH.options.HYPNOTIC_POTION.description": "获得一瓶[aqua]{HypnoticPotion}[/aqua]。",
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.description": "[color=#dee4c0]杯中的红茶见了底，茶会也到了散场的时候。\n\n你收好礼物，恋恋不舍地望向那片适合补觉的紫阳花。尖塔的挑战还在前方等着你。\n\n你伸了个懒腰，带着姐姐们的祝福，不情不愿地继续前进。\n[/color][sine][color=#dee4c0]等回来以后，再好好睡一觉吧……[/color][/sine]",
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.title": "离开",
-  "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.description": "继续前进。"
+  "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.description": "继续前进。",
+  
+  "TEA_MASTER.pages.INITIAL.options.INDOMITABLE_ROYAL_TEA.title": "向他展示茶艺",
+  "TEA_MASTER.pages.INITIAL.options.INDOMITABLE_ROYAL_TEA.description": "失去[red]{HpCost}[/red]点生命。随机[gold]升级[/gold]牌组中的一张牌。获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+  "TEA_MASTER.pages.INDOMITABLE_ROYAL_TEA.description": "大师见不挠迟迟不点茶，轻蔑地挑起了眉。她本已挑好一把软椅，见状只好摘下手套。总得叫他知道，皇家茶桌旁的小姐也会执壶。她向他借了炉火，请他比上一盏。\n\n紫火上水声初沸。她先温杯，再沏开随身的皇家红茶。第一缕甜香刚浮起来，她便倒尽茶汤，壶嘴上一滴也没挂。大师抿了一口，默默把自己的杯子推到一旁，低头请教她怎样留住这点回甘。她指给他看舒展开的叶底，他双手奉上一小袋[gold]金币[/gold]作谢。\n\n这一壶可把她今天的干劲用完了。好在大师学得很快——不挠在那把软椅里坐定，把空杯朝他挪了半寸。"
 }

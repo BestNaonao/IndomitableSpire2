@@ -26,5 +26,9 @@
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.FORMIDABLE_BRANCH.options.HYPNOTIC_POTION.description": "[aqua]{HypnoticPotion}[/aqua]を1個獲得。",
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.description": "[color=#dee4c0]紅茶を飲み終えるころには、もうお茶会もお開きの時間だった。\n\n贈り物をしまい、昼寝にうってつけの紫陽花の茂みに名残惜しそうな視線を送る。スパイアの試練は、まだこの先に待っている。\n\nあなたは大きく伸びをした。姉たちの祝福を胸に、しぶしぶ旅を続ける。\n[/color][sine][color=#dee4c0]帰ってきたら、たっぷり眠ることにしよう……[/color][/sine]",
   "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.title": "立ち去る",
-  "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.description": "先へ進む。"
+  "INDOMITABLESPIRE2-HYDRANGEA_TEA_PARTY.pages.END.options.LEAVE.description": "先へ進む。",
+  
+  "TEA_MASTER.pages.INITIAL.options.INDOMITABLE_ROYAL_TEA.title": "彼にお茶の腕前を披露する",
+  "TEA_MASTER.pages.INITIAL.options.INDOMITABLE_ROYAL_TEA.description": "HPを[red]{HpCost}[/red]失う。デッキのカードをランダムに1枚[gold]アップグレード[/gold]し、[blue]{Gold}[/blue][gold]ゴールド[/gold]を獲得する。",
+  "TEA_MASTER.pages.INDOMITABLE_ROYAL_TEA.description": "なかなか注文しないインドミタブルを見て、茶人は小馬鹿にしたように片眉を上げた。もう座り心地のよさそうな椅子に目をつけていた彼女は、そっと手袋を外した。ロイヤルの淑女がお茶を淹れる腕も持ち合わせていること、ご存じないらしい。彼女は火を借りて、一杯ずつ淹れ比べようと申し出た。\n\n紫の火にかけた湯が鳴りだす。カップを温め、持参したロイヤルの紅茶に熱湯を注ぐ。ほのかな甘い香りが立ったところで、最後の一滴まできれいに注ぎ切った。ひと口すすった茶人は黙って自分のカップを脇へ寄せた。この甘い余韻はどうすれば出せるのか。彼女が開ききった茶葉を見せると、茶人は礼に[gold]金貨[/gold]の小袋を両手で差し出した。\n\n今日のやる気は、このひと淹れで使い切ってしまった。幸い、茶人は飲み込みが早い。インドミタブルは例の椅子に腰を落ち着け、空のカップをそっと彼のほうへ押しやった。"
 }
