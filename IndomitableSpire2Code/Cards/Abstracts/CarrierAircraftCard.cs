@@ -49,6 +49,9 @@ public abstract class CarrierAircraftCard(
     
     private IReadOnlyList<IReadOnlyList<DamageResult>> _lastDamageResults = [];
     
+    internal IEnumerable<Creature> LastAttackTargets =>
+        _lastDamageResults.SelectMany(hit => hit).Select(hit => hit.Receiver);
+    
     /// <summary>
     /// 舰载机专用的打出抽象方法。子类在此处编写伤害或辅助逻辑。
     /// </summary>
@@ -68,9 +71,7 @@ public abstract class CarrierAircraftCard(
     protected override Task<int> CalculateDurabilityLossAfterPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         // SelectMany 将所有攻击段数的结果合并为一个平级的流，Distinct 保证多段攻击打在同一个敌人身上时，不重复触发多次防空判定
-        var hitEnemies = _lastDamageResults
-            .SelectMany(hitList => hitList) 
-            .Select(r => r.Receiver)
+        var hitEnemies = LastAttackTargets
             .Where(c => c is { IsAlive: true, IsEnemy: true })
             .Distinct();
         return Task.FromResult(CalculateDurabilityLoss(hitEnemies));
