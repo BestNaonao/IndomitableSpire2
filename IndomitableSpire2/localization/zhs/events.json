@@ -30,5 +30,5 @@
   
   "TEA_MASTER.pages.INITIAL.options.INDOMITABLE_ROYAL_TEA.title": "向他展示茶艺",
   "TEA_MASTER.pages.INITIAL.options.INDOMITABLE_ROYAL_TEA.description": "失去[red]{HpCost}[/red]点生命。随机[gold]升级[/gold]牌组中的一张牌。获得[blue]{Gold}[/blue][gold]金币[/gold]。",
-  "TEA_MASTER.pages.INDOMITABLE_ROYAL_TEA.description": "大师见不挠迟迟不点茶，轻蔑地挑起了眉。她本已挑好一把软椅，见状只好摘下手套。总得叫他知道，皇家茶桌旁的小姐也会执壶。她向他借了炉火，请他比上一盏。\n\n紫火上水声初沸。她先温杯，再沏开随身的皇家红茶。第一缕甜香刚浮起来，她便倒尽茶汤，壶嘴上一滴也没挂。大师抿了一口，默默把自己的杯子推到一旁，低头请教她怎样留住这点回甘。她指给他看舒展开的叶底，他双手奉上一小袋[gold]金币[/gold]作谢。\n\n这一壶可把她今天的干劲用完了。好在大师学得很快——不挠在那把软椅里坐定，把空杯朝他挪了半寸。"
+  "TEA_MASTER.pages.INDOMITABLE_ROYAL_TEA.description": "面对标签上[gold]高昂的价格[/gold]，你轻轻叹了口气——既舍不得花这笔冤枉钱，也懒得费唇舌讨价还价。见[blue]茶艺大师[/blue]轻蔑地挑起眉，似乎以为你是个不懂茶的外行，你只好慢条斯理地取出一罐随身的[green]皇家红茶[/green]，向他借了炉火一用。\n\n你先用热水温过茶具，再将茶叶放入壶中，置于那簇[purple]紫罗兰色的文火[/purple]上静静烘暖。待第一缕甘醇的茶香刚一浮起，你便执壶倾注，金红的茶汤落入杯中，澄澈见底。[blue]茶艺大师[/blue]将信将疑地抿了一口，随即怔在原地，默默把自己的茶杯推到了一旁。在他的低声请教下，你指了指壶中舒展如初的叶底，他立刻会意，双手奉上一小袋[gold]金币[/gold]作为谢礼。\n\n不过，亲手泡完这一壶，你今天的干劲也彻底见底了。好在[blue]茶艺大师[/blue]学得很快——你顺势在角落的木椅上慵懒地靠好，把空杯朝他轻轻推了半寸：\n\n[green][sine]“呼……接下来，就麻烦您再为我续上一杯了呢。”[/sine][/green]"
 }
