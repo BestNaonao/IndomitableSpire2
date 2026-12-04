@@ -1,10 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=8 format=3 uid="uid://dqqa2o65u71vk"]
 
-[ext_resource type="Script" path="res://IndomitableSpire2Code/Nodes/Vfx/Powers/NShieldVfx.cs" id="1_shield"]
-[ext_resource type="Texture2D" path="res://IndomitableSpire2/images/vfx/powers/shield/hudun01.png" id="2_shell"]
-[ext_resource type="Texture2D" path="res://IndomitableSpire2/images/vfx/powers/shield/hudun01_mask.png" id="3_rim"]
+[ext_resource type="Script" uid="uid://c57upbvhn310c" path="res://IndomitableSpire2Code/Nodes/Vfx/Powers/NShieldVfx.cs" id="1_shield"]
+[ext_resource type="Texture2D" uid="uid://cty5wgvv2r1wv" path="res://IndomitableSpire2/images/vfx/powers/shield/hudun01.png" id="2_shell"]
+[ext_resource type="Texture2D" uid="uid://c66d1j2vxf2ka" path="res://IndomitableSpire2/images/vfx/powers/shield/hudun01_mask.png" id="3_rim"]
 [ext_resource type="Material" path="res://IndomitableSpire2/materials/vfx/powers/shield/shield_flow.tres" id="4_flow"]
-[ext_resource type="Texture2D" path="res://IndomitableSpire2/images/vfx/powers/shield/star01.png" id="5_star"]
+[ext_resource type="Texture2D" uid="uid://bijbk0xpun475" path="res://IndomitableSpire2/images/vfx/powers/shield/star01.png" id="5_star"]
 
 [sub_resource type="CanvasItemMaterial" id="StarAdd"]
 blend_mode = 1
@@ -29,8 +29,8 @@ offset = Vector2(-2, -4)
 
 [node name="RimStars" type="CPUParticles2D" parent="Artwork"]
 material = SubResource("StarAdd")
-texture = ExtResource("5_star")
 amount = 1
+texture = ExtResource("5_star")
 lifetime = 1.1
 preprocess = 1.1
 local_coords = true

@@ -1,4 +1,5 @@
 using IndomitableSpire2.IndomitableSpire2Code.Abstracts;
+using IndomitableSpire2.IndomitableSpire2Code.Cards.Abstracts;
 using IndomitableSpire2.IndomitableSpire2Code.Commands;
 using IndomitableSpire2.IndomitableSpire2Code.Extensions;
 using IndomitableSpire2.IndomitableSpire2Code.Powers;
@@ -13,7 +14,9 @@ namespace IndomitableSpire2.IndomitableSpire2Code.Enchantments;
 
 public sealed class OldwoodEmberEnchantment : IndomitableEnchantment
 {
-    public static bool IsDurableAircraft(CardModel card) => card.IsCarrierAircraft() && card.HasDurability();
+    // 本模组舰载机基类固定注册通用机种标签和两个耐久变量，多用途牌无需为此构造挂载选项与标签集。
+    public static bool IsDurableAircraft(CardModel card) =>
+        card is CarrierAircraftCard || (card.HasDurability() && card.IsCarrierAircraft());
     
     public override bool CanEnchant(CardModel card) => base.CanEnchant(card) && IsDurableAircraft(card);
     
