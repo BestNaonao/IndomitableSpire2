@@ -1,10 +1,13 @@
 ﻿{
   "INDOMITABLESPIRE2-HIGH_EXPLOSIVE_ENCHANTMENT.title": "榴弾",
-  "INDOMITABLESPIRE2-HIGH_EXPLOSIVE_ENCHANTMENT.description": "このカードは追加で[gold]炎上[/gold][blue]{Amount}[/blue]を付与する。",
-  "INDOMITABLESPIRE2-HIGH_EXPLOSIVE_ENCHANTMENT.extraCardText": "{TargetType:choose(AllEnemies): すべての敵に|}[gold]炎上[/gold][blue]{Amount}[/blue]を付与する。",
+  "INDOMITABLESPIRE2-HIGH_EXPLOSIVE_ENCHANTMENT.description": "このカードをプレイするたび、命中した敵それぞれに[gold]炎上[/gold]を[blue]{Amount}[/blue]付与する。",
+  "INDOMITABLESPIRE2-HIGH_EXPLOSIVE_ENCHANTMENT.extraCardText": "命中した敵それぞれに[gold]炎上[/gold]を[blue]{Amount}[/blue]付与する。",
   "INDOMITABLESPIRE2-ARMOR_PIERCING_ENCHANTMENT.title": "徹甲",
   "INDOMITABLESPIRE2-ARMOR_PIERCING_ENCHANTMENT.description": "[gold]ブロック[/gold]を持つ敵を攻撃する時、ダメージが2倍になる。",
   "INDOMITABLESPIRE2-SAMPLE_ENCHANTMENT.title": "試食",
   "INDOMITABLESPIRE2-SAMPLE_ENCHANTMENT.description": "このカードは[gold]廃棄[/gold]を得る。\nプレイ時、カードを[blue]{Cards}[/blue]枚引く。\n戦闘終了時、この戦闘中にこのカードをプレイしていた場合、デッキ内の対応するカードを除去する。",
-  "INDOMITABLESPIRE2-SAMPLE_ENCHANTMENT.extraCardText": "カードを{Cards}枚引く。{PlayedThisCombat:cond:>0?\nプレイ済み。|}"
+  "INDOMITABLESPIRE2-SAMPLE_ENCHANTMENT.extraCardText": "カードを{Cards}枚引く。{PlayedThisCombat:cond:>0?\nプレイ済み。|}",
+  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.title": "古薪の残り火",
+  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.description": "戦闘開始時、このカードは現在の[gold]耐久[/gold]の[blue]40%[/blue]を失う。攻撃のダメージが[blue]1[/blue]増え、プレイするたびに命中した敵それぞれに追加で[gold]炎上[/gold]を[blue]2[/blue]付与する。",
+  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.extraCardText": "命中した敵それぞれに追加で[gold]炎上[/gold]を[blue]2[/blue]付与する。"
 }
