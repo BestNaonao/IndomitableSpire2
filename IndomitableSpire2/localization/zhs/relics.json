@@ -45,6 +45,9 @@
   "INDOMITABLESPIRE2-DELIVERY_MANJUU.title": "送餐啾",
   "INDOMITABLESPIRE2-DELIVERY_MANJUU.flavor": "“指挥官，甜点试吃的工作，就交给正在体验女仆生活的我吧。请把盘子放在沙发旁边——这样便能从容地品尝每一道了。”",
   "INDOMITABLESPIRE2-DELIVERY_MANJUU.description": "每场战斗结束后，获得一张附魔[gold]试吃[/gold]的[gold]甜点[/gold]作为额外卡牌奖励。\n每当你到达[gold]休息处[/gold]，移除牌组中所有附魔[gold]试吃[/gold]的[gold]甜点[/gold]。每移除一张，获得[blue]{MaxHp}[/blue]点最大生命值。",
+  "INDOMITABLESPIRE2-LAST_KINDLING.title": "湮烬余薪",
+  "INDOMITABLESPIRE2-LAST_KINDLING.flavor": "“请在样本签上写‘余温待查’。至于查到几点……等我醒来，自然就知道了。”",
+  "INDOMITABLESPIRE2-LAST_KINDLING.description": "拾起时，从牌组中选择一张有耐久度的舰载机牌，为其[gold]附魔[/gold]：[purple]旧薪之火[/purple]。\n此后，当你首次将一张有耐久度的舰载机牌加入牌组时，为其[gold]附魔[/gold]：[purple]旧薪之火[/purple]。",
   
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_DEFAULT.title": "天穹玻璃",
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_MAID.title": "蕾丝玻璃",

@@ -45,6 +45,9 @@
   "INDOMITABLESPIRE2-DELIVERY_MANJUU.title": "Delivery Manjuu",
   "INDOMITABLESPIRE2-DELIVERY_MANJUU.flavor": "\"Commander, since I'm trying my hand at being a maid, do leave the dessert tasting to me. Just set the plates beside the sofa—that way, I can take my time with each one.\"",
   "INDOMITABLESPIRE2-DELIVERY_MANJUU.description": "At the end of each combat, receive an additional card reward containing a [gold]Dessert[/gold] enchanted with [gold]Sample[/gold].\nWhenever you enter a [gold]Rest Site[/gold], remove all [gold]Desserts[/gold] enchanted with [gold]Sample[/gold] from your deck. Gain [blue]{MaxHp}[/blue] Max HP for each one removed.",
+  "INDOMITABLESPIRE2-LAST_KINDLING.title": "Last Kindling",
+  "INDOMITABLESPIRE2-LAST_KINDLING.flavor": "“Do label it ‘residual warmth, duration unknown.’ We can fill in the duration when I wake.”",
+  "INDOMITABLESPIRE2-LAST_KINDLING.description": "Upon pickup, choose an Aircraft card with Durability from your Deck. [gold]Enchant[/gold] it with [purple]Oldwood Ember[/purple].\nThe next Aircraft card with Durability added to your Deck also gains this [gold]Enchantment[/gold].",
   
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_DEFAULT.title": "Celestial Glass",
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_MAID.title": "Lace Glass",
