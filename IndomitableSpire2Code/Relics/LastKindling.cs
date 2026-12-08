@@ -38,6 +38,9 @@ public sealed class LastKindling : IndomitableSpire2Relic, IFiniteEnchantmentPro
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<OldwoodEmberEnchantment>();
     
+    // 接口新增的检测方法
+    public bool HasAvailableUses => !Spent;
+    
     // 与有限附魔预览补丁解耦，实现接口方法只负责提供提案，具体资格、竞争、显示等交由框架处理
     public EnchantmentOffer? GetEnchantmentOffer(CardModel card) => Spent
         ? null // 已经花费次数，不提供附魔预览的提案
