@@ -3,9 +3,11 @@ using System.Runtime.CompilerServices;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens.GameOverScreen;
 using MegaCrit.Sts2.Core.Nodes.Screens.StatsScreen;
 using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Saves.Managers;
 using TashkentSpire2.TashkentSpire2Code.Character;
 
 namespace TashkentSpire2.TashkentSpire2Code.Patches;
@@ -166,16 +168,54 @@ public static class TashkentSharedProgressionPatch
 	{
 		target.MaxAscension = Math.Max(target.MaxAscension, source.MaxAscension);
 		target.PreferredAscension = Math.Max(target.PreferredAscension, source.PreferredAscension);
+		target.HighestAscensionWon = Math.Max(target.HighestAscensionWon, source.HighestAscensionWon);
+		target.Playtime = SaturatingAdd(target.Playtime, source.Playtime);
+		MergeModeStats(target.StandardStats, source.StandardStats);
+		MergeModeStats(target.StandardStatsMultiplayer, source.StandardStatsMultiplayer);
+		MergeModeStats(target.BlitzStats, source.BlitzStats);
+		MergeModeStats(target.BlitzStatsMultiplayer, source.BlitzStatsMultiplayer);
+		MergeModeStats(target.DreadStats, source.DreadStats);
+		MergeModeStats(target.DreadStatsMultiplayer, source.DreadStatsMultiplayer);
+
+		string version = NGame.GetGameVersion();
+		target.CurrentSingleplayerDreadWinStreak = Math.Max(target.CurrentSingleplayerDreadWinStreak, source.CurrentSingleplayerDreadWinStreak);
+		target.CurrentMultiplayerDreadWinStreak = Math.Max(target.CurrentMultiplayerDreadWinStreak, source.CurrentMultiplayerDreadWinStreak);
+		(target.BestSingleplayerDreadWinStreakThisVersion, target.BestSingleplayerDreadWinStreakOldVersion, target.BestSingleplayerDreadWinStreakOldVersionTag) =
+			MergeRecords(target, source, version, singleplayer: true);
+		target.BestSingleplayerDreadWinStreakThisVersionTag = version;
+		(target.BestMultiplayerDreadWinStreakThisVersion, target.BestMultiplayerDreadWinStreakOldVersion, target.BestMultiplayerDreadWinStreakOldVersionTag) =
+			MergeRecords(target, source, version, singleplayer: false);
+		target.BestMultiplayerDreadWinStreakThisVersionTag = version;
+	}
+
+	private static (int, int, string?) MergeRecords(CharacterStats target, CharacterStats source, string version, bool singleplayer)
+	{
+		var left = Reconcile(target);
+		var right = Reconcile(source);
+		var old = left.OldVersion >= right.OldVersion ? left : right;
+		return (Math.Max(left.ThisVersion, right.ThisVersion), old.OldVersion, old.OldVersionTag);
+
+		(int ThisVersion, int OldVersion, string? OldVersionTag) Reconcile(CharacterStats stats) =>
+			singleplayer
+				? ProgressSaveManager.ReconcileDreadWinStreakVersion(version,
+					stats.BestSingleplayerDreadWinStreakThisVersion, stats.BestSingleplayerDreadWinStreakThisVersionTag,
+					stats.BestSingleplayerDreadWinStreakOldVersion, stats.BestSingleplayerDreadWinStreakOldVersionTag)
+				: ProgressSaveManager.ReconcileDreadWinStreakVersion(version,
+					stats.BestMultiplayerDreadWinStreakThisVersion, stats.BestMultiplayerDreadWinStreakThisVersionTag,
+					stats.BestMultiplayerDreadWinStreakOldVersion, stats.BestMultiplayerDreadWinStreakOldVersionTag);
+	}
+
+	private static void MergeModeStats(CharacterModeStats target, CharacterModeStats source)
+	{
 		target.TotalWins = SaturatingAdd(target.TotalWins, source.TotalWins);
 		target.TotalLosses = SaturatingAdd(target.TotalLosses, source.TotalLosses);
-		target.Playtime = SaturatingAdd(target.Playtime, source.Playtime);
 		target.BestWinStreak = Math.Max(target.BestWinStreak, source.BestWinStreak);
 		target.CurrentWinStreak = Math.Max(target.CurrentWinStreak, source.CurrentWinStreak);
 		target.FastestWinTime = MergeFastestTime(target.FastestWinTime, source.FastestWinTime);
 
 		foreach (var sourceBadge in source.Badges)
 		{
-			var targetBadge = target.Badges.FirstOrDefault(badge => badge.Id == sourceBadge.Id);
+			var targetBadge = target.Badges.FirstOrDefault(badge => badge.Id == sourceBadge.Id && badge.Rarity == sourceBadge.Rarity);
 			if (targetBadge is null)
 			{
 				target.Badges.Add(new BadgeStats
@@ -188,8 +228,6 @@ public static class TashkentSharedProgressionPatch
 			else
 			{
 				targetBadge.Count = SaturatingAdd(targetBadge.Count, sourceBadge.Count);
-				if ((int)sourceBadge.Rarity > (int)targetBadge.Rarity)
-					targetBadge.Rarity = sourceBadge.Rarity;
 			}
 		}
 	}

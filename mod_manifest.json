@@ -4,10 +4,12 @@
   "name": "TashkentSpire2",
   "author": "HCP_A3",
   "description": "Adds 'Tashkent' from AzurLane and Worldofwarships as a playable character for Slay the Spire 2.",
-  "version": "v0.3.5",
+  "version": "v0.4.0",
   "min_game_version": "0.111.0",
-  "has_pck": false,
+  "has_pck": true,
   "has_dll": true,
+  "extra_dlls": ["TashkentSpire2.Impl.dll"],
+  "extra_pcks": ["TashkentSpire2.115.pck"],
   "dependencies": [
 	{
 	  "id": "BaseLib",

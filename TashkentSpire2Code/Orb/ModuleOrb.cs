@@ -48,7 +48,8 @@ public sealed class ModuleOrb : CustomOrbModel
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (target == this.Owner.Creature && amount > PassiveVal)
         {

@@ -2,6 +2,7 @@ using BaseLib.Config;
 using Godot;
 using Godot.Bridge;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Modding;
 using TashkentSpire2.TashkentSpire2Code.Character;
 using TashkentSpire2.TashkentSpire2Code.Config;
 using TashkentSpire2.TashkentSpire2Code.Rewards;
@@ -18,6 +19,9 @@ public partial class MainFile : Node
 		
 	public static void Initialize()
 	{
+		if (!ModStorage.For(ModId).PackFileExists("bundle/g0.115.json"))
+			throw new InvalidOperationException("The Tashkent 0.115 resource overlay is missing. Install the complete mod bundle.");
+
 		Harmony harmony = new(ModId);
 
 		ScriptManagerBridge.LookupScriptsInAssembly(typeof(MainFile).Assembly);

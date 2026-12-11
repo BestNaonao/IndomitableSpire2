@@ -1,6 +1,9 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Nodes.HoverTips;
+using MegaCrit.Sts2.Core.Nodes.Rewards;
 using MegaCrit.Sts2.Core.Nodes.Screens;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
@@ -60,6 +63,32 @@ public static class TashkentBattleRewardsPatch
         [HarmonyPrefix]
         public static bool Prefix(NProceedButton __instance, ref Vector2 __result) =>
             TryPosition(__instance, true, ref __result);
+    }
+
+    [HarmonyPatch(typeof(NHoverTipSet), nameof(NHoverTipSet.SetAlignment), typeof(Control), typeof(HoverTipAlignment))]
+    public static class RewardHoverTips
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(NHoverTipSet __instance, Control node, HoverTipAlignment alignment)
+        {
+            if (alignment != HoverTipAlignment.Left || node is not NRewardButton button || !IsInCustomBattleRewards(button))
+                return true;
+
+            var rect = button.GetGlobalRect();
+            float pad = 48f * Mathf.Max(0.5f, button.GetGlobalTransform().Scale.X);
+            __instance.SetAlignment(new Rect2(rect.Position, new Vector2(rect.Size.X + pad, rect.Size.Y)), HoverTipAlignment.Right);
+            return false;
+        }
+    }
+
+    private static bool IsInCustomBattleRewards(Node node)
+    {
+        for (Node? current = node.GetParent(); current != null; current = current.GetParent())
+        {
+            if (current is NRewardsScreen screen)
+                return NTashkentBattleRewardsController.Find(screen) != null;
+        }
+        return false;
     }
 
     private static bool TryPosition(NProceedButton button, bool hidden, ref Vector2 result)

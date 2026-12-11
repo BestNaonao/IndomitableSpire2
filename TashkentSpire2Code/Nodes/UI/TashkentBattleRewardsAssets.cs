@@ -1,5 +1,5 @@
 using Godot;
-using FileAccess = Godot.FileAccess;
+using MegaCrit.Sts2.Core.Modding;
 
 namespace TashkentSpire2.TashkentSpire2Code.Nodes.UI;
 
@@ -25,10 +25,11 @@ public static class TashkentBattleRewardsAssets
 
     public static Dictionary<string, string> LoadPreviewStrings(string language)
     {
-        string path = $"res://TashkentSpire2/localization/{language}/gameplay_ui.json";
-        if (!FileAccess.FileExists(path))
-            path = "res://TashkentSpire2/localization/eng/gameplay_ui.json";
-        return Json.ParseString(FileAccess.GetFileAsString(path)).AsGodotDictionary()
+        var storage = ModStorage.For(MainFile.ModId);
+        string json = storage.ReadPackText($"localization/{language}/gameplay_ui.json")
+            ?? storage.ReadPackText("localization/eng/gameplay_ui.json")
+            ?? throw new InvalidOperationException("Missing Tashkent battle reward localization.");
+        return Json.ParseString(json).AsGodotDictionary()
             .Where(pair => pair.Key.AsString().StartsWith(LocPrefix, StringComparison.Ordinal))
             .ToDictionary(pair => pair.Key.AsString(), pair => pair.Value.AsString());
     }

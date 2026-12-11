@@ -21,7 +21,7 @@ public sealed class BearClawGloves : TashkentRelic
         "res://TashkentSpire2/images/relics/outline/BearClawGloves.png";
     
     protected override IEnumerable<DynamicVar> CanonicalVars =>[
-        new CardsVar(6)
+        new CardsVar(5)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
