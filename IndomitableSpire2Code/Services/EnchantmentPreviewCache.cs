@@ -40,6 +40,7 @@ internal sealed class EnchantmentPreviewCache
     private static CardModel CreateCopy(CardModel card, EnchantmentOffer offer)
     {
         var copy = (CardModel)card.ClonePreservingMutability();
+        // 调用方已投影未附魔状态，克隆只需复制本次实际展示的升级、数值和关键词。
         // 多用途牌的 AfterCloned 会卸载挂载，选项预览需要恢复实际展示的形态。
         if (card is VersatileAircraftCard { SelectedOptionId: {} option } && copy is VersatileAircraftCard versatile)
             versatile.SelectVersatileOption(option);
@@ -66,6 +67,7 @@ internal sealed class EnchantmentPreviewCache
             card.BaseStarCost, card.WasStarCostJustUpgraded, card.BaseReplayCount, card.ExtraReplayThisTurn);
     }
     
+    // 缓存记录的条目
     private sealed class Entry(CardModel card, EnchantmentOffer offer)
     {
         public CardModel Source { get; } = card;
