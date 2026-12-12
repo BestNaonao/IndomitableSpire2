@@ -18,12 +18,7 @@ public sealed class UnexpectedMail() : IndomitableCard(0, CardType.Skill, CardRa
     
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     
-    // 添加能量相关的悬浮提示
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => 
-    [
-        EnergyHoverTip, 
-        HoverTipFactory.FromKeyword(IndomitableKeywords.CarrierAircraft)
-    ];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(IndomitableKeywords.CarrierAircraft)];
     
     // 注册变量：获得 1 点能量
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];

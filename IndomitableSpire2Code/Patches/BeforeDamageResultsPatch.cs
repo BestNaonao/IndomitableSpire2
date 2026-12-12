@@ -35,9 +35,9 @@ internal static class BeforeDamageResultsPatch
         var calculate = AccessTools.Method(typeof(CreatureCmd), "GetDamageResults");
         var after = code.FindIndex(i => i.Calls(afterModifiers)); // 找到调用 afterModifiers 的索引
         var results = code.FindIndex(i => i.Calls(calculate)); // 找到调用 calculate 的索引
-        // 健壮性校验：确保两个调用点存在，并且相对位置正确，并且都是最后（唯一）一次调用
-        if (after < 0 || results <= after || after != code.FindLastIndex(i => i.Calls(afterModifiers)) ||
-            results != code.FindLastIndex(i => i.Calls(calculate)))
+        // 0.115 在受击前钩子两侧各试算一次。每次命中只在唯一的修正通知之后剥离格挡，
+        // 使首次特效试算和最终结算都能读取已经剥离的格挡。
+        if (after < 0 || results <= after || after != code.FindLastIndex(i => i.Calls(afterModifiers)))
             throw new InvalidOperationException("CreatureCmd.Damage 的修正通知与伤害试算调用点已改变。");
         // 动态构建参数加载 IL：
         // wrapper.GetParameters().Skip(1) 跳过第一个参数 (Task modifiers)，获取后续所有需要的上下文参数。

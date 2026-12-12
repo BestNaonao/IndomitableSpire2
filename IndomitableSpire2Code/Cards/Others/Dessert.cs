@@ -3,7 +3,6 @@ using IndomitableSpire2.IndomitableSpire2Code.Cards.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
 
@@ -13,8 +12,6 @@ namespace IndomitableSpire2.IndomitableSpire2Code.Cards.Others;
 public sealed class Dessert() : IndomitableSpire2Card(0, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.ForEnergy(this)];
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new HealVar(3M), new EnergyVar(1)];
     

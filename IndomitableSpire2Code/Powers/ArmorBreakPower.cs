@@ -21,7 +21,7 @@ public sealed class ArmorBreakPower : IndomitablePower, IBeforeDamageResultsSubs
         hit.Target == Owner && hit.Damage > 0 && hit.Props.IsPoweredAttack()
             ? Math.Min(Owner.Block, Amount) : 0;
     
-    // 基于 CreatureCmd.Damage 的预运算机制的变更，BeforeDamageReceived 钩子不再适合，改用自定义的预运算之前的钩子。
+    // 先剥离格挡，再让原版为命中特效和最终伤害分别试算。
     public async Task BeforeDamageResults(PlayerChoiceContext choiceContext, PendingHit hit)
     {
         var loss = GetBlockLoss(hit);

@@ -4,8 +4,10 @@ using HarmonyLib;
 using IndomitableSpire2.IndomitableSpire2Code.Character;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens.GameOverScreen;
 using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Saves.Managers;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Patches.Character.Skin;
 
@@ -159,9 +161,54 @@ public static class IndomitableSharedProgressionPatch
 	{
 		target.MaxAscension = Math.Max(target.MaxAscension, source.MaxAscension);
 		target.PreferredAscension = Math.Max(target.PreferredAscension, source.PreferredAscension);
+		target.HighestAscensionWon = Math.Max(target.HighestAscensionWon, source.HighestAscensionWon);
+		target.Playtime = SaturatingAdd(target.Playtime, source.Playtime);
+		MergeModeStats(target.StandardStats, source.StandardStats);
+		MergeModeStats(target.StandardStatsMultiplayer, source.StandardStatsMultiplayer);
+		MergeModeStats(target.BlitzStats, source.BlitzStats);
+		MergeModeStats(target.BlitzStatsMultiplayer, source.BlitzStatsMultiplayer);
+		MergeModeStats(target.DreadStats, source.DreadStats);
+		MergeModeStats(target.DreadStatsMultiplayer, source.DreadStatsMultiplayer);
+		
+		target.CurrentSingleplayerDreadWinStreak = Math.Max(
+			target.CurrentSingleplayerDreadWinStreak, source.CurrentSingleplayerDreadWinStreak);
+		target.CurrentMultiplayerDreadWinStreak = Math.Max(
+			target.CurrentMultiplayerDreadWinStreak, source.CurrentMultiplayerDreadWinStreak);
+		var version = NGame.GetGameVersion(); // 与原版结算使用同一版本标签，包括开发构建的回退值。
+		var single = MergeDreadRecords(
+			ProgressSaveManager.ReconcileDreadWinStreakVersion(version,
+				target.BestSingleplayerDreadWinStreakThisVersion, target.BestSingleplayerDreadWinStreakThisVersionTag,
+				target.BestSingleplayerDreadWinStreakOldVersion, target.BestSingleplayerDreadWinStreakOldVersionTag),
+			ProgressSaveManager.ReconcileDreadWinStreakVersion(version,
+				source.BestSingleplayerDreadWinStreakThisVersion, source.BestSingleplayerDreadWinStreakThisVersionTag,
+				source.BestSingleplayerDreadWinStreakOldVersion, source.BestSingleplayerDreadWinStreakOldVersionTag));
+		(target.BestSingleplayerDreadWinStreakThisVersion, target.BestSingleplayerDreadWinStreakOldVersion,
+			target.BestSingleplayerDreadWinStreakOldVersionTag) = single;
+		target.BestSingleplayerDreadWinStreakThisVersionTag = version;
+		var multi = MergeDreadRecords(
+			ProgressSaveManager.ReconcileDreadWinStreakVersion(version,
+				target.BestMultiplayerDreadWinStreakThisVersion, target.BestMultiplayerDreadWinStreakThisVersionTag,
+				target.BestMultiplayerDreadWinStreakOldVersion, target.BestMultiplayerDreadWinStreakOldVersionTag),
+			ProgressSaveManager.ReconcileDreadWinStreakVersion(version,
+				source.BestMultiplayerDreadWinStreakThisVersion, source.BestMultiplayerDreadWinStreakThisVersionTag,
+				source.BestMultiplayerDreadWinStreakOldVersion, source.BestMultiplayerDreadWinStreakOldVersionTag));
+		(target.BestMultiplayerDreadWinStreakThisVersion, target.BestMultiplayerDreadWinStreakOldVersion,
+			target.BestMultiplayerDreadWinStreakOldVersionTag) = multi;
+		target.BestMultiplayerDreadWinStreakThisVersionTag = version;
+	}
+	
+	private static (int Current, int Old, string? OldTag) MergeDreadRecords(
+		(int ThisVersion, int OldVersion, string? OldVersionTag) target,
+		(int ThisVersion, int OldVersion, string? OldVersionTag) source)
+	{
+		var bestOld = source.OldVersion > target.OldVersion ? source : target;
+		return (Math.Max(target.ThisVersion, source.ThisVersion), bestOld.OldVersion, bestOld.OldVersionTag);
+	}
+	
+	private static void MergeModeStats(CharacterModeStats target, CharacterModeStats source)
+	{
 		target.TotalWins = SaturatingAdd(target.TotalWins, source.TotalWins);
 		target.TotalLosses = SaturatingAdd(target.TotalLosses, source.TotalLosses);
-		target.Playtime = SaturatingAdd(target.Playtime, source.Playtime);
 		target.BestWinStreak = Math.Max(target.BestWinStreak, source.BestWinStreak);
 		target.CurrentWinStreak = Math.Max(target.CurrentWinStreak, source.CurrentWinStreak);
 		target.FastestWinTime = MergeFastestTime(target.FastestWinTime, source.FastestWinTime);
@@ -213,4 +260,17 @@ public static class IndomitableSharedProgressionPatch
 		ModelId VariantId,
 		bool HadOriginal,
 		CharacterStats? OriginalStats);
+}
+
+// 原版的每日挑战、恐惧模式和欧洛巴斯需要玩过所有角色才能解锁。
+// 结算以角色数为分母，以进度字典的行数为分子。两者都应只计一次不挠。
+[HarmonyPatch(typeof(ProgressSaveManager), "UpdateEpochsPostRun")]
+internal static class SharedProgressionEpochRosterPatch
+{
+	private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
+		instructions.MethodReplacer(AccessTools.PropertyGetter(typeof(ModelDb), nameof(ModelDb.AllCharacters)),
+			AccessTools.Method(typeof(SharedProgressionEpochRosterPatch), nameof(GetProgressionCharacters)));
+    
+	private static IEnumerable<CharacterModel> GetProgressionCharacters() =>
+		ModelDb.AllCharacters.Where(character => IndomitableSharedProgressionPatch.GetProgressionId(character.Id) == character.Id);
 }

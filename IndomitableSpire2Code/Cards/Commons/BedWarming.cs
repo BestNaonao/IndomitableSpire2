@@ -22,11 +22,7 @@ public sealed class BedWarming() : IndomitableCard(0, CardType.Skill, CardRarity
         new PowerVar<DrowsyPower>(1M)
     ];
     
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        EnergyHoverTip,
-        HoverTipFactory.FromPower<HypnotizedPower>()
-    ];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<HypnotizedPower>()];
     
     protected override bool IsPlayable => this.CanAffordMotivationCost();
     

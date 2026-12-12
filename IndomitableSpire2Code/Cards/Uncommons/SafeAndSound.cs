@@ -15,12 +15,7 @@ public sealed class SafeAndSound() : IndomitableCard(1, CardType.Skill, CardRari
     // 注册变量：获得 1 点能量
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
     
-    // 悬浮提示框：优雅和能量图标说明
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => 
-    [
-        HoverTipFactory.FromKeyword(IndomitableKeywords.Elegance), 
-        HoverTipFactory.ForEnergy(this)
-    ];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(IndomitableKeywords.Elegance)];
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

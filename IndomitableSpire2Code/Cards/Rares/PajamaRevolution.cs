@@ -28,7 +28,7 @@ public sealed class PajamaRevolution() : IndomitableCard(3, CardType.Skill, Card
     
     // 提供悬浮提示
     protected override IEnumerable<IHoverTip> ExtraHoverTips => 
-        [HoverTipFactory.FromPower<HypnotizedPower>(), EnergyHoverTip];
+        [HoverTipFactory.FromPower<HypnotizedPower>()];
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

@@ -27,7 +27,7 @@ public sealed class Ad1Skyraider() : WhiteEagleAircraftCard(6, TargetType.AnyEne
     [
         new DamageVar(2M, ValueProp.Move), 
         new RepeatVar(6), 
-        new DamageVar("AoeDamage", 10M, ValueProp.Move)
+        new DamageVar("AoeDamage", 10M, ValueProp.Move | ValueProp.IsAoe)
     ];
     
     protected override async Task<IEnumerable<IEnumerable<DamageResult>>> OnAircraftPlay(
@@ -57,7 +57,7 @@ public sealed class Ad1Skyraider() : WhiteEagleAircraftCard(6, TargetType.AnyEne
             if (!CombatManager.Instance.IsOverOrEnding)
             {
                 var area = (await CreatureCmd.Damage(
-                    choiceContext, CombatState.HittableEnemies, (DamageVar)DynamicVars["AoeDamage"],
+                    choiceContext, CombatState.HittableEnemies, DynamicVars["AoeDamage"].BaseValue, ValueProp.Move,
                     Owner.Creature, this, cardPlay)).ToList();
                 attackContext.AddHit(area);
                 results.Add(area);

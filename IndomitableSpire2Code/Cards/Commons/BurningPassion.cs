@@ -28,8 +28,7 @@ public sealed class BurningPassion() : IndomitableCard(1, CardType.Skill, CardRa
     [
         HoverTipFactory.FromKeyword(IndomitableKeywords.Require),
         HoverTipFactory.FromPower<FloodingPower>(),
-        HoverTipFactory.FromPower<OnFirePower>(),
-        HoverTipFactory.ForEnergy(this)
+        HoverTipFactory.FromPower<OnFirePower>()
     ];
     
     // 核心限制：干劲需求

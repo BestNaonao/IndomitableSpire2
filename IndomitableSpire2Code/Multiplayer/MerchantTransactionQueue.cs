@@ -1,7 +1,6 @@
 using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
-using MegaCrit.Sts2.Core.Runs;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Multiplayer;
 
@@ -17,6 +16,8 @@ public static class MerchantTransactionQueue
     private static readonly ConditionalWeakTable<MerchantSynchronizer, QueueState> Queues = new(); // 按同步器（每局一个）
     
     public static bool IsClosing(MerchantSynchronizer sync) => Queues.TryGetValue(sync, out var state) && state.Closing;
+    
+    internal static void BeginExit(MerchantSynchronizer sync) => Queues.GetOrCreateValue(sync).Closing = true;
     
     /// <summary>同步建链入口。两条购买消息即使几乎同时到达，建链顺序也在接收时即确定，不会乱序。</summary>
     public static Task<bool> Purchase(MerchantSynchronizer sync, MerchantInventory inventory, uint entryId)
@@ -38,16 +39,8 @@ public static class MerchantTransactionQueue
     /// <summary>离店排水</summary>
     public static async Task DrainForExit(MerchantSynchronizer sync)
     {
-        var state = Queues.GetOrCreateValue(sync);
-        state.Closing = true; // 拒绝此后本地的新购买任务
-        // 保留原版离店时跳过未选奖励的语义，随后等赠品及排队购买真正落账。
-        RunManager.Instance.RewardsSetSynchronizer.BeforeLeavingRoom();
-        Task[] pending;
-        do
-        {
-            pending = state.Tails.Values.ToArray();
-            await Task.WhenAll(pending).WaitAsync(TimeSpan.FromSeconds(30)); // 等这批全部完成，30 秒上限。
-        } while (!pending.SequenceEqual(state.Tails.Values)); // 若排水期间有网络购买，导致尾任务变化，就再等一轮，直到序列稳定。
+        if (Queues.TryGetValue(sync, out var state))
+            await Task.WhenAll(state.Tails.Values).WaitAsync(TimeSpan.FromSeconds(30));
     }
     
     internal static void Reset(MerchantSynchronizer sync) => Queues.Remove(sync);

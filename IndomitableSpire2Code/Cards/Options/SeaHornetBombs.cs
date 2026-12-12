@@ -17,7 +17,7 @@ public sealed class SeaHornetBombs() : VersatileCardOption(OptionId)
     
     public override IEnumerable<DynamicVar> CreateVars() =>
     [
-        new DamageVar("BombDamage", 8M, ValueProp.Move),
+        new DamageVar("BombDamage", 8M, ValueProp.Move | ValueProp.IsAoe),
         new RepeatVar("BombRepeat", 2),
         new CustomPowerVar<OnFirePower>("BombOnFire", 3M)
     ];
