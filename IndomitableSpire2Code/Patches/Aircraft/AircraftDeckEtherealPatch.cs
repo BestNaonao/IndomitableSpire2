@@ -1,22 +1,26 @@
 using BaseLib.Utils;
 using HarmonyLib;
+using IndomitableSpire2.IndomitableSpire2Code.Cards.Abstracts;
 using IndomitableSpire2.IndomitableSpire2Code.Extensions;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Patches.Aircraft;
 
 public static class AircraftDeckEtherealSave
 {
+    internal const string PropertyName = nameof(IndomitableSpire2Card.CardModelIndomitableSpire2AircraftGrantedEthereal);
+    
     /// <summary>
     /// 记录卡牌是否被舰载机战后机制永久赋予过虚无。
-    /// CardModel 的 LocalKeywords 不会进入 SerializableCard，必须额外保存这个来源标记。
+    /// 仅用 SpireField 记录实例和克隆的运行时状态，存档的持久化和网络 Id 由原版 SavedProperty 和下方跨角色补丁负责。
     /// </summary>
-    public static readonly SavedSpireField<CardModel, bool> AircraftGrantedEtherealField = 
-        new(() => false, "IndomitableSpire2_AircraftGrantedEthereal");
+    public static readonly SpireField<CardModel, bool> AircraftGrantedEtherealField =
+        new SpireField<CardModel, bool>(() => false).CopyOnClone();
     
     /// <summary>
     /// 为牌组卡牌永久添加由舰载机战后机制赋予的虚无。
@@ -37,12 +41,6 @@ public static class AircraftDeckEtherealSave
             return;
         // 此时卡牌尚未进入牌堆，也没有需要刷新的 NCard，直接修改模型即可。
         card.AddKeyword(CardKeyword.Ethereal);
-    }
-    
-    static AircraftDeckEtherealSave()
-    {
-        // 牌组卡牌被多利之镜等局外效果克隆时，持久化来源也必须随之复制。
-        AircraftGrantedEtherealField.CopyOnClone();
     }
 }
 
@@ -75,15 +73,33 @@ public static class AircraftDeckEtherealPatch
 }
 
 /// <summary>
-/// SerializableCard 不保存 CardModel.LocalKeywords；从存档或其他联机玩家的数据重建卡牌后，
-/// 使用 SavedSpireField 中的来源标记恢复舰载机机制赋予的虚无。
+/// 改装打击也能让其他角色的牌成为舰载机。它们没有不挠的属性，只在被赋予虚无时补写同名标记。
+/// </summary>
+[HarmonyPatch(typeof(CardModel), nameof(CardModel.ToSerializable))]
+internal static class SaveAircraftGrantedEtherealPatch
+{
+    [HarmonyPostfix]
+    private static void Postfix(CardModel __instance, SerializableCard __result)
+    {
+        if (__instance is IndomitableSpire2Card || !AircraftDeckEtherealSave.AircraftGrantedEtherealField.Get(__instance))
+            return;
+        var props = __result.Props ??= new SavedProperties();
+        (props.bools ??= []).Add(new SavedProperties.SavedProperty<bool>(AircraftDeckEtherealSave.PropertyName, true));
+    }
+}
+
+/// <summary>
+/// SerializableCard 不保存 LocalKeywords，在原版恢复附魔和升级后按来源标记恢复虚无。
 /// </summary>
 [HarmonyPatch(typeof(CardModel), nameof(CardModel.FromSerializable))]
 public static class RestoreAircraftGrantedEtherealPatch
 {
     [HarmonyPostfix]
-    public static void Postfix(CardModel __result)
+    public static void Postfix(SerializableCard save, CardModel __result)
     {
+        if (__result is not IndomitableSpire2Card && save.Props?.bools?
+                .Any(p => p is { name: AircraftDeckEtherealSave.PropertyName, value: true }) == true)
+            AircraftDeckEtherealSave.AircraftGrantedEtherealField.Set(__result, true);
         __result.RestoreAircraftGrantedEthereal();
     }
 }
