@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using IndomitableSpire2.IndomitableSpire2Code.Character;
-using IndomitableSpire2.IndomitableSpire2Code.Enchantments;
+using IndomitableSpire2.IndomitableSpire2Code.Extensions;
 using IndomitableSpire2.IndomitableSpire2Code.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -23,8 +23,7 @@ public static class UnrestSitePatch
     private static void Postfix(UnrestSite __instance, ref IReadOnlyList<EventOption> __result)
     {
         if (__instance.Owner is not { Character: Indomitable } owner ||
-            !owner.Deck.Cards.Any(OldwoodEmberEnchantment.IsDurableAircraft)) return;
-        
+            !owner.Deck.Cards.Any(c => c.IsDurableAircraft())) return;
         var option = new EventOption(__instance, () => Sample(__instance, owner), OptionKey, 
             HoverTipFactory.FromRelic<LastKindling>());
         __result = [.. __result, option];

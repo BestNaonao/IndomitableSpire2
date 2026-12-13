@@ -1,4 +1,5 @@
-﻿using IndomitableSpire2.IndomitableSpire2Code.Enums;
+﻿using IndomitableSpire2.IndomitableSpire2Code.Cards.Abstracts;
+using IndomitableSpire2.IndomitableSpire2Code.Enums;
 using IndomitableSpire2.IndomitableSpire2Code.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
@@ -68,6 +69,10 @@ public static class CardExtensions
     // 3. 检查是否满耐久（如果没有耐久变量，默认视为满状态，不需要维修）
     public static bool IsFullDurability(this CardModel card) => 
         !card.HasDurability() || card.DynamicVars.Durability().BaseValue >= card.DynamicVars.MaxDurability().BaseValue;
+    
+    // 4. 本模组舰载机基类固定注册通用机种标签和两个耐久变量，多用途牌无需为此构造挂载选项与标签集。
+    public static bool IsDurableAircraft(this CardModel card) =>
+        card is CarrierAircraftCard || (card.HasDurability() && card.IsCarrierAircraft());
     
     // ==========================================================
     // 同心关键词继承扩展

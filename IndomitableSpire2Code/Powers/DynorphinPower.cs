@@ -20,7 +20,7 @@ public sealed class DynorphinPower : IndomitablePower
         Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (dealer != Owner || cardSource == null || cardSource.Owner.Creature != Owner ||
-            !props.IsPoweredAttack() || !cardSource.IsCarrierAircraft() || !cardSource.HasDurability()) return 1M;
+            !props.IsPoweredAttack() || !cardSource.IsDurableAircraft()) return 1M;
         var maximum = cardSource.DynamicVars.MaxDurability().BaseValue;
         if (maximum <= 0) return 1M;
         var missing = Math.Clamp(maximum - cardSource.DynamicVars.Durability().BaseValue, 0M, maximum);

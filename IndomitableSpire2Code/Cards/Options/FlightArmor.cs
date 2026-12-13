@@ -21,8 +21,9 @@ public sealed class FlightArmor() : VersatileCardOption(OptionId, durabilityCost
     
     public override async Task Execute(CardModel source, PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var candidates = source.Owner.GetCards(sortDrawPile: true, mixPiles: false, PileType.Hand, PileType.Draw)
-            .Where(card => card.IsCarrierAircraft() && card.HasDurability())
+        var candidates = source.Owner
+            .GetCards(sortDrawPile: true, mixPiles: false, PileType.Hand, PileType.Draw)
+            .Where(card => card.IsDurableAircraft())
             .ToList();
         if (candidates.Count == 0) return;
         // 选择一张牌提高最大耐久度
