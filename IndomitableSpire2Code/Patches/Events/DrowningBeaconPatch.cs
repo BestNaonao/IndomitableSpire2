@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 using IndomitableSpire2.IndomitableSpire2Code.Character;
 using IndomitableSpire2.IndomitableSpire2Code.Extensions;
@@ -7,7 +6,6 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Models.Relics;
@@ -27,7 +25,7 @@ public static class DrowningBeaconPatch
             return;
         var option = new EventOption(__instance, () => Retrieve(__instance, owner), OptionKey,
             HoverTipFactory.FromRelic<FresnelLens>());
-        __result = [.. __result, option];
+        EventOptionHelper.Append(ref __result, option);
     }
     
     private static bool CanRetrieve(CardModel card) => card.IsRemovable && card.IsDurableAircraft();
@@ -40,17 +38,11 @@ public static class DrowningBeaconPatch
         // 选项生成后牌组仍可能变化。失去目标时重新生成选项，避免空手取得透镜。
         if (card == null || card.Pile != owner.Deck || !CanRetrieve(card))
         {
-            SetInitialEventState(beacon, false);
+            EventOptionHelper.RefreshInitialOptions(beacon);
             return;
         }
         await CardPileCmd.RemoveFromDeck(card);
         await RelicCmd.Obtain<FresnelLens>(owner);
-        SetEventFinished(beacon, new LocString(beacon.LocTable, EndingKey));
+        EventOptionHelper.ShowEnding(beacon, EndingKey);
     }
-    
-    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "SetInitialEventState")]
-    private static extern void SetInitialEventState(EventModel instance, bool isPreFinished);
-    
-    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "SetEventFinished")]
-    private static extern void SetEventFinished(EventModel instance, LocString description);
 }
