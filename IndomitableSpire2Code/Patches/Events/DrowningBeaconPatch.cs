@@ -16,7 +16,8 @@ namespace IndomitableSpire2.IndomitableSpire2Code.Patches.Events;
 public static class DrowningBeaconPatch
 {
     private const string OptionKey = "DROWNING_BEACON.pages.INITIAL.options.INDOMITABLE_RETRIEVE";
-    private const string EndingKey = "DROWNING_BEACON.pages.INDOMITABLE_RETRIEVE.description";
+    private const string RetrieveKey = "DROWNING_BEACON.pages.INDOMITABLE_RETRIEVE.description";
+    private const string ReturnKey = "DROWNING_BEACON.pages.INDOMITABLE_RETRIEVE_RETURN.description";
     
     [HarmonyPostfix]
     private static void Postfix(DrowningBeacon __instance, ref IReadOnlyList<EventOption> __result)
@@ -43,6 +44,6 @@ public static class DrowningBeaconPatch
         }
         await CardPileCmd.RemoveFromDeck(card);
         await RelicCmd.Obtain<FresnelLens>(owner);
-        EventOptionHelper.ShowEnding(beacon, EndingKey);
+        EventOptionHelper.ShowEnding(beacon, RetrieveKey, ReturnKey);
     }
 }
