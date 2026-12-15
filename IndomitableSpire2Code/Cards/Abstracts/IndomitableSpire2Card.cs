@@ -2,7 +2,7 @@ using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using Godot;
 using IndomitableSpire2.IndomitableSpire2Code.Extensions;
-using IndomitableSpire2.IndomitableSpire2Code.Patches.Aircraft;
+using IndomitableSpire2.IndomitableSpire2Code.Patches.Keywords;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
@@ -26,13 +26,9 @@ public abstract class IndomitableSpire2Card(
     bool autoAdd = true
 ) : CustomCardModel(baseCost, type, rarity, target, showInCardLibrary, autoAdd)
 {
-    // 不保留旧 SavedSpireField 的完整键名，不确保原版初始化时就为旧地图历史中的卡牌分配网络 ID。
+    // 原版在初始化时为此属性注册网络 ID。其他角色的牌也使用同一个存档键。
     [SavedProperty(SerializationCondition.SaveIfNotTypeDefault)]
-    public bool CardModelIndomitableSpire2AircraftGrantedEthereal
-    {
-        get => AircraftDeckEtherealSave.AircraftGrantedEtherealField.Get(this);
-        set => AircraftDeckEtherealSave.AircraftGrantedEtherealField.Set(this, value);
-    }
+    public PermanentKeywordGrant IndomitableSpire2KeywordGrants { get; set; }
     
     // Image size:
     // Normal art: 1000x760 (Using 500x380 should also work, it will simply be scaled.)
