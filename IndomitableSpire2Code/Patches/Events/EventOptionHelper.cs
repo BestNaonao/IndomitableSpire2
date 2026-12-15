@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Events;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 
@@ -11,6 +12,11 @@ internal static class EventOptionHelper
     /// <summary>保留已有选项的顺序和实例，将新选项追加到末尾。</summary>
     internal static void Append(ref IReadOnlyList<EventOption> options, EventOption option) =>
         options = [.. options, option];
+    
+    /// <summary>保留选项标题与悬浮提示，用锁定原因替换效果说明。</summary>
+    internal static EventOption Locked(EventModel instance, string key, params IHoverTip[] hoverTips) =>
+        new(instance, null, new LocString(instance.LocTable, key + ".title"),
+            new LocString(instance.LocTable, key + ".locked"), key, hoverTips);
     
     /// <summary>只替换首个匹配项。未命中时保留原列表，也不执行可能消耗事件随机数的创建逻辑。</summary>
     internal static void ReplaceFirst(ref IReadOnlyList<EventOption> options, Predicate<EventOption> match,
