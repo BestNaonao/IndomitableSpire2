@@ -19,15 +19,23 @@ public static class UnrestSitePatch
     [HarmonyPostfix]
     private static void Postfix(UnrestSite __instance, ref IReadOnlyList<EventOption> __result)
     {
-        if (__instance.Owner is not { Character: Indomitable } owner ||
-            !owner.Deck.Cards.Any(c => c.IsDurableAircraft())) return;
-        var option = new EventOption(__instance, () => Sample(__instance, owner), OptionKey,
-            HoverTipFactory.FromRelic<LastKindling>());
+        if (__instance.Owner is not { Character: Indomitable } owner) return;
+        var tips = HoverTipFactory.FromRelic<LastKindling>();
+        var option = CanSample(owner)
+            ? new EventOption(__instance, () => Sample(__instance, owner), OptionKey, tips)
+            : EventOptionHelper.Locked(__instance, OptionKey, tips);
         EventOptionHelper.Append(ref __result, option);
     }
     
+    private static bool CanSample(Player owner) => owner.Deck.Cards.Any(c => c.IsDurableAircraft());
+    
     private static async Task Sample(UnrestSite unrestSite, Player owner)
     {
+        if (!CanSample(owner))
+        {
+            EventOptionHelper.RefreshInitialOptions(unrestSite);
+            return;
+        }
         await RelicCmd.Obtain<LastKindling>(owner);
         EventOptionHelper.ShowEnding(unrestSite, EndingKey);
     }

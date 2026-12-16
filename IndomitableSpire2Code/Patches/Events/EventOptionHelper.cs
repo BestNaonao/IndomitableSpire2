@@ -14,7 +14,7 @@ internal static class EventOptionHelper
         options = [.. options, option];
     
     /// <summary>保留选项标题与悬浮提示，用锁定原因替换效果说明。</summary>
-    internal static EventOption Locked(EventModel instance, string key, params IHoverTip[] hoverTips) =>
+    internal static EventOption Locked(EventModel instance, string key, params IEnumerable<IHoverTip> hoverTips) =>
         new(instance, null, new LocString(instance.LocTable, key + ".title"),
             new LocString(instance.LocTable, key + ".locked"), key, hoverTips);
     

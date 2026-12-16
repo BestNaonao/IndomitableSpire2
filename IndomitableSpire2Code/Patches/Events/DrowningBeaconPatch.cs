@@ -22,10 +22,11 @@ public static class DrowningBeaconPatch
     [HarmonyPostfix]
     private static void Postfix(DrowningBeacon __instance, ref IReadOnlyList<EventOption> __result)
     {
-        if (__instance.Owner is not { Character: Indomitable } owner || !owner.Deck.Cards.Any(CanRetrieve))
-            return;
-        var option = new EventOption(__instance, () => Retrieve(__instance, owner), OptionKey,
-            HoverTipFactory.FromRelic<FresnelLens>());
+        if (__instance.Owner is not { Character: Indomitable } owner) return;
+        var tips = HoverTipFactory.FromRelic<FresnelLens>();
+        var option = owner.Deck.Cards.Any(CanRetrieve)
+            ? new EventOption(__instance, () => Retrieve(__instance, owner), OptionKey, tips)
+            : EventOptionHelper.Locked(__instance, OptionKey, tips);
         EventOptionHelper.Append(ref __result, option);
     }
     
