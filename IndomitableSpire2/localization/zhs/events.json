@@ -42,5 +42,14 @@
   "DROWNING_BEACON.pages.INITIAL.options.INDOMITABLE_RETRIEVE.description": "从你的[gold]牌组[/gold]中移除[blue]1[/blue]张有耐久度的舰载机牌。获得[gold]{Relic}[/gold]。",
   "DROWNING_BEACON.pages.INITIAL.options.INDOMITABLE_RETRIEVE.locked": "需要至少[blue]1[/blue]张有耐久度且可[gold]移除[/gold]的舰载机牌。",
   "DROWNING_BEACON.pages.INDOMITABLE_RETRIEVE.description": "你仰头数了数灯塔外墙上残存的台阶。才数到第十二级，你便轻轻叹了口气，觉得实在没有必要亲自走这一趟。\n\n你抬手放出一架系着细索的舰载机。它轻巧地掠过[aqua]发光的水面[/aqua]，斜穿[gold]灯具室[/gold]的破窗，绕着透镜的铜框兜了两圈。趁灯塔又往下沉了半尺，你指尖微微一收，细索顺势带转铜框，[gold]透镜[/gold]便从螺座上旋落，稳稳掉进机腹下的网兜里。",
-  "DROWNING_BEACON.pages.INDOMITABLE_RETRIEVE_RETURN.description": "灯塔不再下沉，可最后一缕[purple]逆流光[/purple]却死死缠上了机翼。机身一歪，眼看就要栽进水里。你顾不得提起裙摆，径直踏进水里，赶在机头触水前接住了它。\n\n[gold]透镜[/gold]完好无损。小小的螺旋桨在你掌心里勉强转了半圈，便彻底停住了。你知道，它再也飞不起来了。你解下网兜，取出手帕仔细拭去机翼上的水珠，指尖轻轻摩挲着冰凉的机身。\n\n[green][sine]“辛苦了……接下来的路，就换我载着你走吧。”[/sine][/green]"
+  "DROWNING_BEACON.pages.INDOMITABLE_RETRIEVE_RETURN.description": "灯塔不再下沉，可最后一缕[purple]逆流光[/purple]却死死缠上了机翼。机身一歪，眼看就要栽进水里。你顾不得提起裙摆，径直踏进水里，赶在机头触水前接住了它。\n\n[gold]透镜[/gold]完好无损。小小的螺旋桨在你掌心里勉强转了半圈，便彻底停住了。你知道，它再也飞不起来了。你解下网兜，取出手帕仔细拭去机翼上的水珠，指尖轻轻摩挲着冰凉的机身。\n\n[green][sine]“辛苦了……接下来的路，就换我载着你走吧。”[/sine][/green]",
+  "POTION_COURIER.pages.INITIAL.options.INDOMITABLE_WALK_AWAY.title": "远离",
+  "POTION_COURIER.pages.INITIAL.options.INDOMITABLE_WALK_AWAY.description": "[gold]变化[/gold]你[gold]牌组[/gold]中的[blue]1[/blue]张牌。",
+  "POTION_COURIER.pages.INITIAL.options.INDOMITABLE_WALK_AWAY.locked": "需要[blue]1[/blue]张可以[gold]变化[/gold]的牌。",
+  "POTION_COURIER.pages.INDOMITABLE_WALK_AWAY.description": "你停下脚步，隔着几步远的距离，依着皇家的礼仪端正身姿、垂首静默了片刻，为这位客死他乡的[gold]药水快递员[/gold]致以无声的哀悼。眼前的惨状固然令人心生怜悯，但空气中那股[sine]浓浓的酸味[/sine]实在熏得你有些反胃——你既没有兴致去翻找死者身上残存的零钱，更不想把那批[green][sine]很难闻的药水[/sine][/green]带在身上，免得染坏了礼服与茶具的香气。\n\n你用戴着手套的手轻轻掩住口鼻，优雅而迅速地转身走远，直到重新呼吸到干净的空气才停下来。回想起他倒在半途的模样，你若有所思地点了点头。所谓“前车之鉴，后车之师”，如此拼命奔波以至于力竭而亡，未免太不划算了。\n\n[green][sine]“……嗯，看来今后的路更要量力而行，该歇息时绝不能勉强自己呢。”[/sine][/green]",
+  "STONE_OF_ALL_TIME.pages.INITIAL.options.INDOMITABLE_LEAN_BACK.title": "倚着休息",
+  "STONE_OF_ALL_TIME.pages.INITIAL.options.INDOMITABLE_LEAN_BACK.description": "回复[green]{Heal}[/green]点生命。选择你[gold]牌组[/gold]中的[blue]{Amount}[/blue]张牌，使其获得[gold]永恒[/gold]。",
+  "STONE_OF_ALL_TIME.pages.INITIAL.options.INDOMITABLE_LEAN_BACK.locked": "需要[blue]{Amount}[/blue]张尚未拥有[gold]永恒[/gold]的牌。",
+  "STONE_OF_ALL_TIME.pages.INITIAL.options.INDOMITABLE_LEAN_BACK.prompt": "选择[blue]{Amount}[/blue]张牌，使其获得[gold]永恒[/gold]。",
+  "STONE_OF_ALL_TIME.pages.INDOMITABLE_LEAN_BACK.description": "你仰头打量着眼前这块刻有[gold][b]永恒之石[/b][/gold]字样的巨岩，实在想不通为何会有人费力去推或抬一块从来没挪过窝的[blue]石头[/blue]。它灰扑扑的，外貌平平无奇，既不华丽也不算精致——不过，那道微倾的石壁弧度，倒是出乎意料地适合当靠背。\n\n你顺理成章地转过身，寻了个平稳的角落将后背轻轻倚了上去，缓缓闭上双眼小憩片刻。粗粝而微凉的石面稳稳托住了你的身躯，一股历经漫长岁月却始终纹丝不动的沉静气息顺着脊背悄然蔓延开来，连日奔波的浮躁与疲倦也随之一点点沉淀下去。\n\n待你伸了个懒腰重新起身时，这块[blue]石头[/blue]依旧一动未动，而你的精神却已恢复了大半：\n\n[green][sine]“呼……能这样心安理得地一动不动，真让人羡慕呢。”[/sine][/green]"
 }
