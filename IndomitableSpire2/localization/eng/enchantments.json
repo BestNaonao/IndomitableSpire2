@@ -9,5 +9,8 @@
   "INDOMITABLESPIRE2-SAMPLE_ENCHANTMENT.extraCardText": "Draw {Cards} {Cards:plural:card|cards}.{PlayedThisCombat:cond:>0?\nAlready played.|}",
   "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.title": "Oldwood Ember",
   "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.description": "At the start of combat, this card loses [blue]40%[/blue] of its current [gold]Durability[/gold]. Its attacks deal [blue]1[/blue] additional damage. Apply [blue]2[/blue] additional [gold]On Fire[/gold] to each enemy hit.",
-  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.extraCardText": "Apply [blue]2[/blue] additional [gold]On Fire[/gold] to each enemy hit."
+  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.extraCardText": "Apply [blue]2[/blue] additional [gold]On Fire[/gold] to each enemy hit.",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.title": "Hypnotic",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.description": "Whenever you play this card, apply [blue]{HypnotizedPower}[/blue] [gold]Hypnotized[/gold] to the targeted enemy.",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.extraCardText": "Apply [blue]{HypnotizedPower}[/blue] [gold]Hypnotized[/gold]."
 }

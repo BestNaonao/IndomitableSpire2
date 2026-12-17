@@ -9,5 +9,8 @@
   "INDOMITABLESPIRE2-SAMPLE_ENCHANTMENT.extraCardText": "抽{Cards}张牌。{PlayedThisCombat:cond:>0?\n已打出过。|}",
   "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.title": "旧薪之火",
   "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.description": "战斗开始时，这张牌失去当前[gold]耐久[/gold]的[blue]40%[/blue]。其攻击伤害增加[blue]1[/blue]，每次打出时对命中的敌人额外造成[blue]2[/blue]层[gold]起火[/gold]。",
-  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.extraCardText": "对命中的敌人额外造成[blue]2[/blue]层[gold]起火[/gold]。"
+  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.extraCardText": "对命中的敌人额外造成[blue]2[/blue]层[gold]起火[/gold]。",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.title": "催眠",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.description": "每次打出这张牌时，给予指定的敌人[blue]{HypnotizedPower}[/blue]层[gold]催眠[/gold]。",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.extraCardText": "给予[blue]{HypnotizedPower}[/blue]层[gold]催眠[/gold]。"
 }

@@ -9,5 +9,8 @@
   "INDOMITABLESPIRE2-SAMPLE_ENCHANTMENT.extraCardText": "カードを{Cards}枚引く。{PlayedThisCombat:cond:>0?\nプレイ済み。|}",
   "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.title": "古薪の残り火",
   "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.description": "戦闘開始時、このカードは現在の[gold]耐久[/gold]の[blue]40%[/blue]を失う。攻撃のダメージが[blue]1[/blue]増え、プレイするたびに命中した敵それぞれに追加で[gold]炎上[/gold]を[blue]2[/blue]付与する。",
-  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.extraCardText": "命中した敵それぞれに追加で[gold]炎上[/gold]を[blue]2[/blue]付与する。"
+  "INDOMITABLESPIRE2-OLDWOOD_EMBER_ENCHANTMENT.extraCardText": "命中した敵それぞれに追加で[gold]炎上[/gold]を[blue]2[/blue]付与する。",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.title": "催眠",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.description": "このカードをプレイするたび、指定した敵に[gold]催眠[/gold]を[blue]{HypnotizedPower}[/blue]付与する。",
+  "INDOMITABLESPIRE2-HYPNOTIC_ENCHANTMENT.extraCardText": "[gold]催眠[/gold]を[blue]{HypnotizedPower}[/blue]付与する。"
 }
