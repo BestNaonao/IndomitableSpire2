@@ -66,11 +66,11 @@ internal static class EventOptionHelper
     
     // 集中访问 EventModel 的受保护方法，沿用原版的状态通知和事件清理流程。
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "SetInitialEventState")]
-    private static extern void SetInitialEventState(EventModel instance, bool isPreFinished);
+    internal static extern void SetInitialEventState(EventModel instance, bool isPreFinished);
     
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "SetEventState")]
-    private static extern void SetEventState(EventModel instance, LocString description, IEnumerable<EventOption> eventOptions);
+    internal static extern void SetEventState(EventModel instance, LocString description, IEnumerable<EventOption> eventOptions);
     
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "SetEventFinished")]
-    private static extern void SetEventFinished(EventModel instance, LocString description);
+    internal static extern void SetEventFinished(EventModel instance, LocString description);
 }
