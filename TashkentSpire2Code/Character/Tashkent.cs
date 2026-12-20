@@ -18,6 +18,7 @@ public class TashkentCharacter : CustomCharacterModel
 {
 	public const string CharacterId = "Tashkent";
 	internal const string AttackVoicePath = "res://TashkentSpire2/sfx/tashkent_attacksfx.mp3";
+	internal const string SpeechBubbleTexturePath = "res://TashkentSpire2/images/vfx/tashkent_speech_bubble.png";
 	internal const string AdvanceAnimationName = "move";
 	internal const string RetreatAnimationName = "move_left";
 	internal const string AdvanceAnimationTrigger = "TashkentAdvance";
@@ -124,6 +125,7 @@ public class TashkentCharacter : CustomCharacterModel
 			.Concat(NCardFeedbackVfx.AssetPaths)
 			.Concat(NCoreBreakdownBurstVfx.AssetPaths)
 			.Concat(Scripts.NPlayerHandTashkent.AssetPaths)
+			.Append(SpeechBubbleTexturePath)
 			.Append(TashkentBattleRewardsAssets.RewardHighlightPath)
 			.Concat(TashkentConfig.EnableCustomBattleRewards
 				? new[]
