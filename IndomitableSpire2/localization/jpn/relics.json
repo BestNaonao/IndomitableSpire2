@@ -48,6 +48,11 @@
   "INDOMITABLESPIRE2-LAST_KINDLING.title": "灰燼の残り火",
   "INDOMITABLESPIRE2-LAST_KINDLING.flavor": "真鍮の留め金で束ねられた焦げた小枝。芯に宿る微かな灯がうたた寝の手元に心地よい温もりを届けてくれる――服を汚さないよう気をつけさえすれば。",
   "INDOMITABLESPIRE2-LAST_KINDLING.description": "獲得時、デッキから耐久を持つ艦載機カードを1枚選び、[purple]古薪の残り火[/purple]を[gold]エンチャント[/gold]する。\n次にデッキに加える耐久を持つ艦載機カードにも同じ[gold]エンチャント[/gold]を付与する。",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.title": "黄金の金槌",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.flavor": "「また作戦を練り直すのですか、指揮官？ 考えるのは気力を使いますし、いつものやり方が手に馴染むなら……これからも同じにしてしまいましょう」",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.description": "各戦闘の開始時、[gold]デッキ[/gold]に残っているカードのうち、これまでの全戦闘を通じて最も多くプレイしたカードをプレイする。最多のカードが複数ある場合はすべてプレイする。\n右クリックで各カードの累計プレイ回数を確認できる。",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.history": "黄金の金槌・全戦闘の累計プレイ回数",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.playCount": "累計プレイ回数：{Count}回",
   
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_DEFAULT.title": "セレスティアルグラス",
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_MAID.title": "レースグラス",

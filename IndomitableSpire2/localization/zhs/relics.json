@@ -48,6 +48,11 @@
   "INDOMITABLESPIRE2-LAST_KINDLING.title": "湮烬余薪",
   "INDOMITABLESPIRE2-LAST_KINDLING.flavor": "用黄铜扣束起的一小捆焦木。木心封存的微光散发着恰到好处的暖意，正适合在打盹时暖手——只是得小心别弄脏了衣服。",
   "INDOMITABLESPIRE2-LAST_KINDLING.description": "拾起时，从牌组中选择一张有耐久度的舰载机牌，为其[gold]附魔[/gold]：[purple]旧薪之火[/purple]。\n当你将下一张有耐久度的舰载机牌加入牌组时，为其[gold]附魔[/gold]：[purple]旧薪之火[/purple]。",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.title": "金锤子",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.flavor": "“又要重拟战术了吗，指挥官？思考可是很耗费精力的。既然旧办法最顺手，不如……一切都照旧吧。”",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.description": "在每场战斗开始时，打出你在所有战斗中打出次数最多，并且仍留在[gold]牌组[/gold]中的卡牌。若有多张并列，则全部打出。\n右键点击查看每张卡牌的累计打出次数。",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.history": "金锤子 · 历次战斗累计打出次数",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.playCount": "累计打出{Count}次",
   
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_DEFAULT.title": "天穹玻璃",
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_MAID.title": "蕾丝玻璃",

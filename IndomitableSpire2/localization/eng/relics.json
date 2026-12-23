@@ -48,6 +48,11 @@
   "INDOMITABLESPIRE2-LAST_KINDLING.title": "Last Kindling",
   "INDOMITABLESPIRE2-LAST_KINDLING.flavor": "A bundle of charred twigs bound with a brass clasp. Its glowing heartwood radiates just enough warmth to keep your hands cozy during a nap—just be careful not to stain your clothes.",
   "INDOMITABLESPIRE2-LAST_KINDLING.description": "Upon pickup, choose an Aircraft card with Durability from your Deck. [gold]Enchant[/gold] it with [purple]Oldwood Ember[/purple].\nThe next Aircraft card with Durability added to your Deck also gains this [gold]Enchantment[/gold].",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.title": "Golden Hammer",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.flavor": "“Rework our tactics again, Commander? Thinking takes far too much effort. Since the old way is already so familiar, why not... simply leave it as is?”",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.description": "At the start of each combat, play the card still in your [gold]Deck[/gold] that you’ve played most often across all combats. If there’s a tie, play all tied cards.\nRight-click to see each card’s total play count.",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.history": "Golden Hammer · Times played across all combats",
+  "INDOMITABLESPIRE2-GOLDEN_HAMMER.playCount": "Total plays: {Count}",
   
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_DEFAULT.title": "Celestial Glass",
   "SEA_GLASS.INDOMITABLESPIRE2-INDOMITABLE_MAID.title": "Lace Glass",
