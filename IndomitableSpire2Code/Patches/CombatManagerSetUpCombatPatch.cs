@@ -5,12 +5,35 @@ using IndomitableSpire2.IndomitableSpire2Code.Registries;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Rooms;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Patches;
+
+/// <summary>
+/// 开战钩子中还没有可结束的回合。
+/// 避免此时发送 PlayerEndedTurn 让屏幕外的结束回合按钮提前从 Hidden 变为 Disabled，首回合启用时便不会滑入的问题。
+/// </summary>
+[HarmonyPatch(typeof(PlayerCmd), nameof(PlayerCmd.EndTurn))]
+internal static class PrematureEndTurnPatch
+{
+    [HarmonyPrefix]
+    private static bool Prefix(Player player)
+    {
+        // 回合编号从 1 开始。Start 起就允许正常结束回合，包括回合内的自动出牌。
+        // None 也会出现在敌方回合和额外回合交接时，死亡处理同样应走原版逻辑。
+        var beforeFirstTurn =
+            player is
+            {
+                PlayerCombatState: { TurnNumber: 1, Phase: PlayerTurnPhase.None },
+                Creature: { IsAlive: true, CombatState.CurrentSide: CombatSide.Player }
+            } && CombatManager.Instance.IsInProgress && CombatManager.Instance.PlayersTakingExtraTurn.Count == 0;
+        return !beforeFirstTurn;
+    }
+}
 
 /// <summary>
 /// 建立战斗时，立刻重置特殊台词的注册表，并且给不挠添加 0 层干劲 Buff。
