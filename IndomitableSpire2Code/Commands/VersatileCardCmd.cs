@@ -26,6 +26,8 @@ public static class VersatileCardCmd
             if (option == null) return null;
             card.SelectVersatileOption(option.Id);
             NCard.FindOnTable(cardPlay.Card)?.UpdateVisuals(PileType.Play, CardPreviewMode.Normal);
+            if (cardPlay.Card.Type == CardType.Power)
+                await VersatilePowerFlyPatch.PlayPowerCardFlyVfx(cardPlay.Card);
         }
         // 按照选择的选项执行效果
         await option.Execute(cardPlay.Card, choiceContext, cardPlay);
