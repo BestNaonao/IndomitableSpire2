@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5kf5patyas1a"
-path="res://.godot/imported/master_of_life_power.png-d0faab3d53b77990a03576f226e44e07.ctex"
+uid="uid://dyvs47locbayb"
+path="res://.godot/imported/sofa_raider_power.png-40b84e2da6fcad611a0ca548b49b595b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://IndomitableSpire2/images/powers/big/master_of_life_power.png"
-dest_files=["res://.godot/imported/master_of_life_power.png-d0faab3d53b77990a03576f226e44e07.ctex"]
+source_file="res://IndomitableSpire2/images/powers/big/sofa_raider_power.png"
+dest_files=["res://.godot/imported/sofa_raider_power.png-40b84e2da6fcad611a0ca548b49b595b.ctex"]
 
 [params]
 

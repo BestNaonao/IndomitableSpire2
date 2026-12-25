@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyvs47locbayb"
-path="res://.godot/imported/motivation_burst_power.png-71eeba98312b8b1f1c8de25a908f35e5.ctex"
+uid="uid://ctoyj6foi3l1u"
+path="res://.godot/imported/sofa_raider_power.png-4dafebd1d667045523b3ef4e1bfe00fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://IndomitableSpire2/images/powers/big/motivation_burst_power.png"
-dest_files=["res://.godot/imported/motivation_burst_power.png-71eeba98312b8b1f1c8de25a908f35e5.ctex"]
+source_file="res://IndomitableSpire2/images/powers/original/sofa_raider_power.png"
+dest_files=["res://.godot/imported/sofa_raider_power.png-4dafebd1d667045523b3ef4e1bfe00fd.ctex"]
 
 [params]
 
