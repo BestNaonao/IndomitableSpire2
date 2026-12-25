@@ -10,9 +10,9 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Powers;
 
-public sealed class MotivationBurstPower : IndomitablePower, IHasSecondAmount, IOnResourceOverflowSubscriber
+public sealed class SofaRaiderPower : IndomitablePower, IHasSecondAmount, IOnResourceOverflowSubscriber
 {
-    private const int OverflowThreshold = 20;
+    public const int OverflowThreshold = 20;
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     
@@ -21,11 +21,12 @@ public sealed class MotivationBurstPower : IndomitablePower, IHasSecondAmount, I
     protected override object InitInternalData() => new BurstData();
     protected override IEnumerable<DynamicVar> CanonicalVars => [new("OverflowThreshold", OverflowThreshold)];
     
-    // UI上显示：距离下一次转化还差多少溢出量，以及单次获得的干劲数量
-    public override int DisplayAmount => OverflowThreshold - GetInternalData<BurstData>().OverflowAccumulated % OverflowThreshold;
+    // 主数字显示距下次转化还差多少溢出干劲，副数字显示单次获得的活力。
+    public override int DisplayAmount =>
+        OverflowThreshold - GetInternalData<BurstData>().OverflowAccumulated % OverflowThreshold;
+    
     public string GetSecondAmount() => Amount.ToString();
     
-    // 【核心修改】：实现接口，替代原本的 ProcessOverflow
     public async Task AfterResourceOverflowed(
         PlayerChoiceContext choiceContext, 
         Creature target, 

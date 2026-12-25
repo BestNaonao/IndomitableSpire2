@@ -6,11 +6,11 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Powers;
 
-public sealed class MasterOfLifePower : IndomitablePower
+public sealed class SeasideHolidayPower : IndomitablePower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-
+    
     // 重写底层生命周期钩子：当生物的当前生命值发生变化时触发
     public override async Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {
