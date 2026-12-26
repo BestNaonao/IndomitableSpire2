@@ -16,13 +16,33 @@ public abstract class VersatileCardOption(string id, int? durabilityCost = null,
 {
     public string Id { get; } = id;
     
+    /// <summary>
+    /// 在判断能否打出和实际选牌时会多次调用。只读取条件，消耗在 Execute 中结算。
+    /// 悬停预览、升级和同次打出的重放不受限制。
+    /// </summary>
+    public virtual bool CanChoose(CardModel source) => true;
+    
     /// <summary>按母卡当前状态计算本次耐久消耗；默认使用固定消耗，null 表示不指定。</summary>
     public virtual int? GetDurabilityCost(CardModel source) => durabilityCost;
     
     public abstract Task Execute(CardModel source, PlayerChoiceContext choiceContext, CardPlay cardPlay);
     
-    /// <summary>每次调用创建新的变量；由母卡注册、克隆和保存，不能缓存在共享选项中。</summary>
+    /// <summary>每次调用创建新的变量，由母卡注册、克隆和保存。名称在整张母卡上必须唯一。</summary>
     public virtual IEnumerable<DynamicVar> CreateVars() => [];
+    
+    // 共享选项在首次注册时只记下变量名。升级、克隆后的实际值始终从当前母卡读取。
+    private string[]? _variableNames;
+    
+    internal IEnumerable<DynamicVar> CreateVarsForCard()
+    {
+        if (_variableNames != null) return CreateVars();
+        var variables = CreateVars().ToArray();
+        _variableNames = Array.ConvertAll(variables, v => v.Name);
+        return variables;
+    }
+    
+    // 母卡也可以每次返回新的选项实例，此时按相同的定义取得变量名。
+    internal IReadOnlyList<string> VariableNames => _variableNames ??= CreateVars().Select(v => v.Name).ToArray();
     
     /// <summary>仅升级本选项在母卡上的变量；无论当前选中哪个选项，母卡升级时都会调用。</summary>
     public virtual void Upgrade(CardModel source) { }
@@ -44,7 +64,7 @@ public abstract class VersatileCardOption(string id, int? durabilityCost = null,
         return prompt;
     }
     
-    public CardModel CreatePreview(CardModel source)
+    public virtual CardModel CreatePreview(CardModel source)
     {
         var preview = (CardModel)source.MutableClone();
         ((IVersatileCard)preview).SelectVersatileOption(Id);
