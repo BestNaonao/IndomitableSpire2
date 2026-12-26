@@ -3,11 +3,42 @@ using IndomitableSpire2.IndomitableSpire2Code.Enums;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Extensions;
 
 public static class VersatileExtensions
 {
+    /// <summary>按声明顺序检查当前可选的效果。预先指定了选项时，只检查该选项。</summary>
+    public static IEnumerable<VersatileCardOption> GetAvailableOptions(this IVersatileCard versatileCard)
+    {
+        var selectedId = versatileCard.SelectedOptionId;
+        foreach (var option in versatileCard.CreateVersatileOptions())
+            if ((selectedId == null || option.Id == selectedId) && option.CanChoose(versatileCard.CardModel))
+                yield return option;
+    }
+    
+    public static bool HasAvailableOption(this IVersatileCard versatileCard) => versatileCard.GetAvailableOptions().Any();
+    
+    /// <summary>检查母卡自身和已选效果的变量是否有满足条件的，未选中的效果不参与联动。</summary>
+    public static bool HasActiveVar(this CardModel card, Func<DynamicVar, bool> predicate)
+    {
+        if (card is not IVersatileCard versatile) return card.DynamicVars.Values.Any(predicate);
+        var options = versatile.CreateVersatileOptions();
+        // 排除未选中选项的变量，保留母卡自身及已选中选项的变量。
+        return card.DynamicVars.Values.Any(variable =>
+            predicate(variable) && !options.Any(option =>
+                option.Id != versatile.SelectedOptionId && option.VariableNames.Contains(variable.Name)));
+    }
+    
+    /// <summary>为无法打出的提示检查是否每个候选效果都包含符合条件的变量。</summary>
+    public static bool EveryOptionHasVar(this CardModel card, Func<DynamicVar, bool> predicate)
+    {
+        if (card is not IVersatileCard { SelectedOptionId: null } versatile) return false;
+        var options = versatile.CreateVersatileOptions();
+        return options.Count > 0 && options.All(option => option.VariableNames.Any(name => predicate(card.DynamicVars[name])));
+    }
+    
     public static VersatileCardOption? FindVersatileOption(this IVersatileCard versatileCard, string? optionId) => 
         optionId == null ? null : versatileCard.CreateVersatileOptions().FirstOrDefault(option => option.Id == optionId);
     
@@ -41,5 +72,5 @@ public static class VersatileExtensions
     
     // 汇总全部选项新建的变量，交由母卡注册；不受当前选择影响。实际变量归母卡所有，共享选项对象不得缓存这些变量。
     public static IEnumerable<DynamicVar> CreateVersatileVars(this IVersatileCard versatileCard) =>
-        versatileCard.CreateVersatileOptions().SelectMany(option => option.CreateVars());
+        versatileCard.CreateVersatileOptions().SelectMany(option => option.CreateVarsForCard());
 }
