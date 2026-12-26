@@ -20,6 +20,12 @@ public static class VersatileExtensions
     
     public static bool HasAvailableOption(this IVersatileCard versatileCard) => versatileCard.GetAvailableOptions().Any();
     
+    /// <summary>尚未选择时检查所有可能的效果，选定后只检查母卡和当前效果。</summary>
+    public static bool HasPotentialVar(this CardModel card, Func<DynamicVar, bool> predicate) =>
+        card is IVersatileCard { SelectedOptionId: null }
+            ? card.DynamicVars.Values.Any(predicate)
+            : card.HasActiveVar(predicate);
+    
     /// <summary>检查母卡自身和已选效果的变量是否有满足条件的，未选中的效果不参与联动。</summary>
     public static bool HasActiveVar(this CardModel card, Func<DynamicVar, bool> predicate)
     {

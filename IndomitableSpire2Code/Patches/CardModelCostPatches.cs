@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using HarmonyLib;
 using IndomitableSpire2.IndomitableSpire2Code.Extensions;
+using IndomitableSpire2.IndomitableSpire2Code.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
 
@@ -40,46 +41,16 @@ public static class CardModelCostPatches
         }
     }
     
-    // 4. 拦截“是否花费能量或星星”的判定，将干劲消耗也纳入其中
+    // 4. 选牌减费时也要覆盖原本因干劲不足而无法选择的效果。
     [HarmonyPatch(nameof(CardModel.CostsEnergyOrStars))]
     [HarmonyPostfix]
-    public static void CostsEnergyOrStars_Postfix(CardModel __instance, bool includeGlobalModifiers, ref bool __result)
+    public static void CostsEnergyOrStars_Postfix(CardModel __instance, ref bool __result)
     {
-        // 1. 如果原版已经判定为 true（确实花费能量或星星），不需要任何修改，直接放行
         if (__result) return;
-        
-        // 2. 如果原版判定为 false，检查这张卡是否有“干劲消耗”变量
-        if (__instance.ConsumesMotivation())
-        {
-            // 获取基础干劲消耗与实际的干劲消耗
-            var baseMotivationCost = __instance.DynamicVars.MotivationConsume().IntValue;
-            if (CheckMotivationCost(__instance, includeGlobalModifiers, baseMotivationCost))
-            {
-                __result = true;
-            }
-        }
-        
-        // 3. 进一步检查这张卡是否有“干劲需求”变量
-        if (__instance.RequiresMotivation())
-        {
-            var baseMotivationCost = __instance.DynamicVars.MotivationRequire().IntValue;
-            if (CheckMotivationCost(__instance, includeGlobalModifiers, baseMotivationCost))
-            {
-                __result = true;
-            }
-        }
-    }
-    
-    public static bool CheckMotivationCost(CardModel card, bool includeGlobalModifiers, int baseCost)
-    {
-        var actualCost = card.GetActualMotivationCost(baseCost);
-        switch (includeGlobalModifiers)
-        {
-            case true when actualCost > 0:
-            case false when baseCost > 0 || actualCost > 0:
-                return true;
-        }
-        return false;
+        // 干劲修正目前都直接挂在牌上，两种 includeGlobalModifiers 模式都要计入。
+        __result = __instance.HasPotentialVar(variable =>
+            variable is MotivationConsumeVar or MotivationRequireVar &&
+            __instance.GetActualMotivationCost(variable.IntValue) > 0);
     }
 }
 
