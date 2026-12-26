@@ -50,55 +50,40 @@ public static class CardMotivationExtensions
     }
     
     // ====== 战斗逻辑扩展 ======
-    /// <summary>
-    /// 判断该卡牌当前是否实际需求干劲（实际需求值 > 0）
-    /// </summary>
-    public static bool RequiresMotivation(this CardModel card) => 
-        card.DynamicVars.ContainsKey(MotivationRequireVar.DefaultName);
+    // 只查询指定名称。默认名留给母卡，同一张牌上的其他需求、消耗使用各自的名称。
+    public static bool RequiresMotivation(this CardModel card, string name = MotivationRequireVar.DefaultName) =>
+        card.DynamicVars.TryGetValue(name, out var value) && value is MotivationRequireVar;
     
-    /// <summary>
-    /// 判断该卡牌当前是否实际消耗干劲（实际消耗值 > 0）
-    /// </summary>
-    public static bool ConsumesMotivation(this CardModel card) => 
-        card.DynamicVars.ContainsKey(MotivationConsumeVar.DefaultName);
+    public static bool ConsumesMotivation(this CardModel card, string name = MotivationConsumeVar.DefaultName) =>
+        card.DynamicVars.TryGetValue(name, out var value) && value is MotivationConsumeVar;
     
-    /// <summary>
-    /// 一键扣除干劲费用的标准扩展方法。自动计算打折/免费后的最终数值！
-    /// </summary>
-    public static async Task SpendMotivationCost(this CardModel card, PlayerChoiceContext choiceContext)
+    /// <summary>按指定变量支付修正后的实际消耗。需求只用于检查，不参与扣减。</summary>
+    public static async Task SpendMotivationCost(this CardModel card, PlayerChoiceContext choiceContext,
+        string name = MotivationConsumeVar.DefaultName)
     {
-        if (!card.ConsumesMotivation()) return;
-        
-        // 读取修改后的真实花费
-        var actualCost = card.GetActualMotivationCost(card.DynamicVars.MotivationConsume().IntValue);
+        if (!card.DynamicVars.TryGetValue(name, out var value) || value is not MotivationConsumeVar cost) return;
+        var actualCost = card.GetActualMotivationCost(cost.IntValue);
         if (actualCost > 0)
-        {
-            await PowerCmd.Apply<MotivationPower>(
-                choiceContext: choiceContext, 
-                target: card.Owner.Creature,
-                amount: -actualCost, // 扣减干劲
-                applier: card.Owner.Creature,
-                cardSource: card
-            );
-        }
+            await PowerCmd.Apply<MotivationPower>(choiceContext,
+                card.Owner.Creature, -actualCost, card.Owner.Creature, card);
     }
     
     // 纯粹的底层判断：是否有 X 点干劲
-    public static bool HasEnoughMotivation(this CardModel card, int amount) => 
+    public static bool HasEnoughMotivation(this CardModel card, int amount) =>
         card.CombatState != null && card.Owner.GetMotivationAmount() >= amount;
     
-    // 高阶判断：是否满足“需求”变量的数值
-    public static bool MeetsMotivationRequirement(this CardModel card) => 
-        !card.RequiresMotivation() || 
-        card.HasEnoughMotivation(card.GetActualMotivationCost(card.DynamicVars.MotivationRequire().IntValue));
+    // 是否满足“需求”变量的数值。普通牌可以没有默认变量。显式指定的自定义名缺失或变量类型不符时，仍然视为满足条件。
+    public static bool MeetsMotivationRequirement(this CardModel card, string name = MotivationRequireVar.DefaultName) =>
+        !card.RequiresMotivation(name) ||
+        card.HasEnoughMotivation(card.GetActualMotivationCost(card.DynamicVars.MotivationRequire(name).IntValue));
     
-    // 高阶判断：是否足够支付“消耗”变量的数值
-    public static bool CanAffordMotivationCost(this CardModel card) => 
-        !card.ConsumesMotivation() || 
-        card.HasEnoughMotivation(card.GetActualMotivationCost(card.DynamicVars.MotivationConsume().IntValue));
+    public static bool CanAffordMotivationCost(this CardModel card, string name = MotivationConsumeVar.DefaultName) =>
+        !card.ConsumesMotivation(name) ||
+        card.HasEnoughMotivation(card.GetActualMotivationCost(card.DynamicVars.MotivationConsume(name).IntValue));
     
-    // 终极组合验证：只要卡牌注册了这两种变量，就自动双重验证！
-    // 这是最强大的框架方法，以后写卡牌可以直接无脑调用这个
-    public static bool ValidateMotivationConditions(this CardModel card) =>
-        card.MeetsMotivationRequirement() && card.CanAffordMotivationCost();
+    /// <summary>分别检查需求和消耗，传入 null 可跳过其中一项。</summary>
+    public static bool ValidateMotivationConditions(this CardModel card,
+        string? requireName = MotivationRequireVar.DefaultName, string? consumeName = MotivationConsumeVar.DefaultName) =>
+        (requireName == null || card.MeetsMotivationRequirement(requireName)) &&
+        (consumeName == null || card.CanAffordMotivationCost(consumeName));
 }

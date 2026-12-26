@@ -17,9 +17,11 @@ public static class DynamicVarSetExtensions
     
     public static DynamicVar MotivationGain(this DynamicVarSet vars) => vars[nameof(MotivationGain)];
     
-    public static DynamicVar MotivationRequire(this DynamicVarSet vars) => vars[nameof(MotivationRequire)];
+    public static MotivationRequireVar MotivationRequire(this DynamicVarSet vars, string name = MotivationRequireVar.DefaultName) =>
+        (MotivationRequireVar)vars[name];
     
-    public static DynamicVar MotivationConsume(this DynamicVarSet vars) => vars[nameof(MotivationConsume)];
+    public static MotivationConsumeVar MotivationConsume(this DynamicVarSet vars, string name = MotivationConsumeVar.DefaultName) =>
+        (MotivationConsumeVar)vars[name];
     
     public static DynamicVar ArmorBreak(this DynamicVarSet vars) => vars[nameof(ArmorBreakPower)];
     

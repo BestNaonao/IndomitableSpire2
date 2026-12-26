@@ -11,9 +11,11 @@ public sealed class MotivationGainVar(decimal baseValue)
     : CustomPowerVar<MotivationPower>("MotivationGain", baseValue);
 
 // 干劲需求变量 (比如：需要 50 点干劲)
-public sealed class MotivationRequireVar(decimal baseValue) : CustomPowerVar<MotivationPower>(DefaultName, baseValue)
+public sealed class MotivationRequireVar(string name, decimal baseValue) : CustomPowerVar<MotivationPower>(name, baseValue)
 {
     public new const string DefaultName = "MotivationRequire";
+    
+    public MotivationRequireVar(decimal baseValue) : this(DefaultName, baseValue) { }
     
     // 拦截获取真实修改后的数值
     public override void UpdateCardPreview(CardModel card, CardPreviewMode previewMode, Creature? target, bool runGlobalHooks)
@@ -24,9 +26,11 @@ public sealed class MotivationRequireVar(decimal baseValue) : CustomPowerVar<Mot
 }
 
 // 干劲消耗变量 (比如：消耗 25 点干劲)
-public sealed class MotivationConsumeVar(decimal baseValue) : CustomPowerVar<MotivationPower>(DefaultName, baseValue)
+public sealed class MotivationConsumeVar(string name, decimal baseValue) : CustomPowerVar<MotivationPower>(name, baseValue)
 {
     public new const string DefaultName = "MotivationConsume";
+    
+    public MotivationConsumeVar(decimal baseValue) : this(DefaultName, baseValue) { }
     
     // 拦截获取真实修改后的数值
     public override void UpdateCardPreview(CardModel card, CardPreviewMode previewMode, Creature? target, bool runGlobalHooks)
