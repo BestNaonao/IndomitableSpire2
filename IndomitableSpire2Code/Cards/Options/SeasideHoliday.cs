@@ -7,19 +7,18 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Cards.Options;
 
 public sealed class SeasideHoliday() : VersatileCardOption(OptionId)
 {
     public const string OptionId = "seaside_holiday";
+    
     public const string RequirementName = "SeasideHolidayMotivationRequire";
     
     public override IEnumerable<DynamicVar> CreateVars() =>
     [
         new MotivationRequireVar(RequirementName, 25M),
-        new CustomPowerVar<VigorPower>(1M),
         new PowerVar<SeasideHolidayPower>(3M)
     ];
     
@@ -37,6 +36,7 @@ public sealed class SeasideHoliday() : VersatileCardOption(OptionId)
     public override void Upgrade(CardModel source) =>
         source.DynamicVars[nameof(SeasideHolidayPower)].UpgradeValueBy(1M);
     
+    // 角色动作动画由母牌统一播放
     public override async Task Execute(CardModel source, PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<SeasideHolidayPower>(choiceContext, source.Owner.Creature,

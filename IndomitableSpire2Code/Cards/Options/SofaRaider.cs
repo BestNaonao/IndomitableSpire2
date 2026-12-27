@@ -1,4 +1,5 @@
 using IndomitableSpire2.IndomitableSpire2Code.Cards.Abstracts;
+using IndomitableSpire2.IndomitableSpire2Code.Localization.DynamicVars;
 using IndomitableSpire2.IndomitableSpire2Code.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -14,7 +15,7 @@ public sealed class SofaRaider() : VersatileCardOption(OptionId)
     
     public override IEnumerable<DynamicVar> CreateVars() =>
     [
-        new("OverflowThreshold", SofaRaiderPower.OverflowThreshold),
+        new ThresholdVar(SofaRaiderPower.BaseThreshold),
         new PowerVar<SofaRaiderPower>(3M)
     ];
     

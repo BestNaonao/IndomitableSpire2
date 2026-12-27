@@ -1,51 +1,81 @@
-﻿using IndomitableSpire2.IndomitableSpire2Code.Cards.Abstracts;
+using IndomitableSpire2.IndomitableSpire2Code.Cards.Abstracts;
+using IndomitableSpire2.IndomitableSpire2Code.Cards.Options;
+using IndomitableSpire2.IndomitableSpire2Code.Commands;
 using IndomitableSpire2.IndomitableSpire2Code.Enums;
 using IndomitableSpire2.IndomitableSpire2Code.Extensions;
-using IndomitableSpire2.IndomitableSpire2Code.Localization.DynamicVars;
-using IndomitableSpire2.IndomitableSpire2Code.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace IndomitableSpire2.IndomitableSpire2Code.Cards.Uncommons;
 
-public sealed class MasterOfLife() : IndomitableCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class MasterOfLife() : IndomitableCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), IVersatileCard
 {
-    // 注册干劲需求变量与能力层数变量
-    protected override IEnumerable<DynamicVar> CanonicalVars => 
-    [
-        new MotivationRequireVar(25M),
-        new CustomPowerVar<VigorPower>(1M),
-        new PowerVar<MasterOfLifePower>(3M)
-    ];
+    private static readonly IReadOnlyList<VersatileCardOption> Options =
+        Array.AsReadOnly<VersatileCardOption>([new SeasideHoliday(), new SofaRaider()]);
     
-    // 提供需求的悬浮提示框
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(IndomitableKeywords.Require)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => this.CreateVersatileVars();
     
-    // 核心限制：干劲不足时不可打出
-    protected override bool IsPlayable => this.MeetsMotivationRequirement();
+    protected override HashSet<CardTag> CanonicalTags => [IndomitableTags.Versatile];
+    
+    public CardModel CardModel => this;
+    
+    public string? SelectedOptionId { get; private set; }
+    string? IVersatileCard.SelectedOptionId
+    {
+        get => SelectedOptionId;
+        set => SelectedOptionId = value;
+    }
+    
+    public IReadOnlyList<VersatileCardOption> CreateVersatileOptions() => Options;
+    
+    // 干劲不足时仍可选择沙发袭者，母卡只要求至少有一个可选项。
+    protected override bool IsPlayable => this.HasAvailableOption();
+    
+    // 原版自动打出跳过 IsPlayable。只为本卡的自动打出补上检查。
+    public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType) =>
+        card != this || autoPlayType == AutoPlayType.None || IsPlayable;
+    
+    public override string Title => this.SelectedOption()?.GetTitle(this) ?? base.Title;
+    
+    public override string CustomPortraitPath => SelectedOptionId == null
+        ? base.CustomPortraitPath
+        : $"{SelectedOptionId}.png".BigCardImagePath(); // 母卡使用默认卡图，选项使用各自的卡图
+    
+    public override IEnumerable<string> AllPortraitPaths =>
+        [base.CustomPortraitPath, .. Options.Select(option => $"{option.Id}.png".BigCardImagePath())];
+    
+    protected override void AddExtraArgsToDescription(LocString description)
+    {
+        base.AddExtraArgsToDescription(description);
+        this.AddVersatileDescriptionArgs(description);
+    }
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => SelectedOptionId switch
+    {
+        null => this.GetVersatileHoverTips(HoverTipFactory.FromPower<VigorPower>()),
+        SeasideHoliday.OptionId => [HoverTipFactory.FromKeyword(IndomitableKeywords.Require), HoverTipFactory.FromPower<VigorPower>()],
+        _ => [HoverTipFactory.FromPower<VigorPower>()]
+    };
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        // 1. 播放能力卡专属的施法动画
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
-        
-        // 施加“生活大师”能力
-        await PowerCmd.Apply<MasterOfLifePower>(
-            choiceContext: choiceContext, 
-            target: Owner.Creature,
-            amount: DynamicVars["MasterOfLifePower"].BaseValue,
-            applier: Owner.Creature,
-            cardSource: this
-        );
+        await VersatileCardCmd.ChooseAndExecute(choiceContext, cardPlay);
     }
     
-    protected override void OnUpgrade()
+    public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        // 升级效果：每次回血获得的活力 +1（变为 4 层）
-        DynamicVars["MasterOfLifePower"].UpgradeValueBy(1M);
+        // 放大查看选项时原版会克隆预览，保留其形态。仅在实牌入堆或离开打出区时重置。
+        if (card == this && (oldPileType == PileType.None || Pile?.Type != PileType.Play))
+            VersatileCardCmd.ResetAfterPileChange(this);
+        return base.AfterCardChangedPiles(card, oldPileType, clonedBy);
     }
+    
+    protected override void OnUpgrade() => VersatileCardCmd.UpgradeVersatileOptions(this);
 }
