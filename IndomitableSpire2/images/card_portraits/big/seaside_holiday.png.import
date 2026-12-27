@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4ykqvmr74cfk"
-path="res://.godot/imported/motivation_burst.png-d16def184d49e4659ef940e8606202cb.ctex"
+uid="uid://dgrx1ip5b5jnl"
+path="res://.godot/imported/seaside_holiday.png-ee3ba3fa90b876f73cce46a0b7c90d83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://IndomitableSpire2/images/card_portraits/big/motivation_burst.png"
-dest_files=["res://.godot/imported/motivation_burst.png-d16def184d49e4659ef940e8606202cb.ctex"]
+source_file="res://IndomitableSpire2/images/card_portraits/big/seaside_holiday.png"
+dest_files=["res://.godot/imported/seaside_holiday.png-ee3ba3fa90b876f73cce46a0b7c90d83.ctex"]
 
 [params]
 
