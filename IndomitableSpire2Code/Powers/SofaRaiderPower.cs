@@ -1,5 +1,7 @@
 ﻿using BaseLib.Abstracts;
 using IndomitableSpire2.IndomitableSpire2Code.Abstracts;
+using IndomitableSpire2.IndomitableSpire2Code.Extensions;
+using IndomitableSpire2.IndomitableSpire2Code.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -12,18 +14,22 @@ namespace IndomitableSpire2.IndomitableSpire2Code.Powers;
 
 public sealed class SofaRaiderPower : IndomitablePower, IHasSecondAmount, IOnResourceOverflowSubscriber
 {
-    public const int OverflowThreshold = 20;
+    public const int BaseThreshold = 20;
+    
     public override PowerType Type => PowerType.Buff;
+    
     public override PowerStackType StackType => PowerStackType.Counter;
     
     // 允许有多个实例与内部独立数据
     public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
+    
     protected override object InitInternalData() => new BurstData();
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("OverflowThreshold", OverflowThreshold)];
+    
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new ThresholdVar(BaseThreshold)];
     
     // 主数字显示距下次转化还差多少溢出干劲，副数字显示单次获得的活力。
     public override int DisplayAmount =>
-        OverflowThreshold - GetInternalData<BurstData>().OverflowAccumulated % OverflowThreshold;
+        DynamicVars.Threshold().IntValue - GetInternalData<BurstData>().OverflowAccumulated % DynamicVars.Threshold().IntValue;
     
     public string GetSecondAmount() => Amount.ToString();
     
@@ -37,10 +43,10 @@ public sealed class SofaRaiderPower : IndomitablePower, IHasSecondAmount, IOnRes
     {
         // 【精准拦截】：只响应拥有者自身的溢出，且溢出源必须是干劲系统（MotivationPower）
         if (target != Owner || sourceModel is not MotivationPower) return;
-        // 计算可以触发几次转化（每 20 点 1 次）
+        // 一次溢出可以跨过多个阈值。
         var data = GetInternalData<BurstData>();
         data.OverflowAccumulated += (int)overflowAmount;
-        var triggers = data.OverflowAccumulated / OverflowThreshold - data.TriggerCount;
+        var triggers = data.OverflowAccumulated / DynamicVars.Threshold().IntValue - data.TriggerCount;
         if (triggers > 0)
         {
             Flash(); // 闪烁本能力图标

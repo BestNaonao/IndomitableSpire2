@@ -14,15 +14,13 @@ namespace IndomitableSpire2.IndomitableSpire2Code.Cards.Rares;
 
 public sealed class HappyBirthday() : IndomitableCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
-    private const string OnFireThreshold = "OnFireThreshold";
-    
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Innate];
     
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(2M, ValueProp.Move),
         new CustomPowerVar<OnFirePower>(2M),
-        new CustomPowerVar<OnFirePower>(OnFireThreshold, 8M)
+        new ThresholdVar(8M)
     ];
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -48,13 +46,13 @@ public sealed class HappyBirthday() : IndomitableCard(1, CardType.Attack, CardRa
                 cardSource: this
                 );
             // 每次完整结算伤害与起火后检查阈值；多人模式下合计所有施加者的起火。
-            if (target.Powers.OfType<OnFirePower>().Sum(power => power.Amount) >= DynamicVars[OnFireThreshold].BaseValue)
+            if (target.Powers.OfType<OnFirePower>().Sum(power => power.Amount) >= DynamicVars.Threshold().IntValue)
                 break;
         }
     }
     
     protected override void OnUpgrade()
     {
-        DynamicVars[OnFireThreshold].UpgradeValueBy(4M);
+        DynamicVars.Threshold().UpgradeValueBy(4M);
     }
 }
