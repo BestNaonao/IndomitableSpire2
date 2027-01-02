@@ -151,5 +151,14 @@
   "INDOMITABLESPIRE2-INTERNATIONAL_ORDERS_POWER.title": "国際受注",
   "INDOMITABLESPIRE2-WYVERN_ALOFT_POWER.description": "紐づけられた{aircraftPrefix:carrierAircraftIcons()}カードが自分の[gold]手札[/gold]に戻るか[gold]廃棄[/gold]されるまで、各ターン最初に敵が自分を攻撃しようとした時、その攻撃の前に、その敵に{aircraftPrefix:strikeFighterIcons()}戦闘装備で自動プレイする。",
   "INDOMITABLESPIRE2-WYVERN_ALOFT_POWER.smartDescription": "紐づけられた{aircraftPrefix:carrierAircraftIcons()}カードが{OnPlayer:自分|[gold]{OwnerName}[/gold]}の[gold]手札[/gold]に戻るか[gold]廃棄[/gold]されるまで、各ターン最初に敵が{OnPlayer:自分|[gold]{OwnerName}[/gold]}を攻撃しようとした時、その攻撃の前に、その敵に{aircraftPrefix:strikeFighterIcons()}戦闘装備で自動プレイする。",
-  "INDOMITABLESPIRE2-WYVERN_ALOFT_POWER.title": "飛竜飛翔"
+  "INDOMITABLESPIRE2-WYVERN_ALOFT_POWER.title": "飛竜飛翔",
+  "INDOMITABLESPIRE2-SEA_OF_PRAYER_POWER.description": "このターン終了時まで、敵から受けるダメージが[blue]40%[/blue]減少する。この効果は重複しない。",
+  "INDOMITABLESPIRE2-SEA_OF_PRAYER_POWER.smartDescription": "このターン終了時まで、敵から受けるダメージが[blue]{DamageDecrease:percentLess()}%[/blue]減少する。この効果は重複しない。",
+  "INDOMITABLESPIRE2-SEA_OF_PRAYER_POWER.title": "海の祈り",
+  "INDOMITABLESPIRE2-SUNBREAK_POWER.description": "このターン終了時まで、[gold]筋力[/gold]を得る。",
+  "INDOMITABLESPIRE2-SUNBREAK_POWER.smartDescription": "このターン終了時まで、[gold]筋力[/gold][blue]{Amount}[/blue]を得る。",
+  "INDOMITABLESPIRE2-SUNBREAK_POWER.title": "雲を裂く光",
+  "INDOMITABLESPIRE2-LADYS_RESOLVE_POWER.description": "このターン終了時まで、[gold]筋力[/gold]を得る。",
+  "INDOMITABLESPIRE2-LADYS_RESOLVE_POWER.smartDescription": "このターン終了時まで、[gold]筋力[/gold][blue]{Amount}[/blue]を得る。",
+  "INDOMITABLESPIRE2-LADYS_RESOLVE_POWER.title": "レディの決意"
 }

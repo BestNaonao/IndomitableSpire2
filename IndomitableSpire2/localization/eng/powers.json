@@ -151,5 +151,14 @@
   "INDOMITABLESPIRE2-INTERNATIONAL_ORDERS_POWER.title": "International Orders",
   "INDOMITABLESPIRE2-WYVERN_ALOFT_POWER.description": "Until the bound {aircraftPrefix:carrierAircraftIcons()} card returns to your [gold]Hand[/gold] or is [gold]Exhausted[/gold], the first time an enemy is about to attack you each turn, play it against that enemy with its {aircraftPrefix:strikeFighterIcons()} fighter loadout before the attack.",
   "INDOMITABLESPIRE2-WYVERN_ALOFT_POWER.smartDescription": "Until the bound {aircraftPrefix:carrierAircraftIcons()} card returns to {OnPlayer:your|[gold]{OwnerName}'s[/gold]} [gold]Hand[/gold] or is [gold]Exhausted[/gold], the first time an enemy is about to attack {OnPlayer:you|[gold]{OwnerName}[/gold]} each turn, play it against that enemy with its {aircraftPrefix:strikeFighterIcons()} fighter loadout before the attack.",
-  "INDOMITABLESPIRE2-WYVERN_ALOFT_POWER.title": "Wyvern Aloft"
+  "INDOMITABLESPIRE2-WYVERN_ALOFT_POWER.title": "Wyvern Aloft",
+  "INDOMITABLESPIRE2-SEA_OF_PRAYER_POWER.description": "Take [blue]40%[/blue] less damage from enemies until the end of this turn. This effect does not stack.",
+  "INDOMITABLESPIRE2-SEA_OF_PRAYER_POWER.smartDescription": "Take [blue]{DamageDecrease:percentLess()}%[/blue] less damage from enemies until the end of this turn. This effect does not stack.",
+  "INDOMITABLESPIRE2-SEA_OF_PRAYER_POWER.title": "Prayer at Sea",
+  "INDOMITABLESPIRE2-SUNBREAK_POWER.description": "Gain [gold]Strength[/gold] until the end of this turn.",
+  "INDOMITABLESPIRE2-SUNBREAK_POWER.smartDescription": "Gain [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+  "INDOMITABLESPIRE2-SUNBREAK_POWER.title": "Sunbreak",
+  "INDOMITABLESPIRE2-LADYS_RESOLVE_POWER.description": "Gain [gold]Strength[/gold] until the end of this turn.",
+  "INDOMITABLESPIRE2-LADYS_RESOLVE_POWER.smartDescription": "Gain [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+  "INDOMITABLESPIRE2-LADYS_RESOLVE_POWER.title": "A Lady's Resolve"
 }
