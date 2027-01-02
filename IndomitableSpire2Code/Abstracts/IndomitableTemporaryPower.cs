@@ -22,8 +22,22 @@ public abstract class IndomitableTemporaryPower<T> : CustomTemporaryPowerModel w
     // 底层实际操作的能力类型：T 泛型能力
     public override PowerModel InternallyAppliedPower => ModelDb.Power<T>();
     
+    // 根据原模型提供悬浮提示
+    private IEnumerable<IHoverTip> OriginTips => OriginModel switch
+    {
+        CardModel card => [HoverTipFactory.FromCard(card)],
+        RelicModel relic => HoverTipFactory.FromRelic(relic),
+        PotionModel potion => [HoverTipFactory.FromPotion(potion)],
+        PowerModel power => [HoverTipFactory.FromPower(power)],
+        _ => []
+    };
+    
     // 内部能力的悬浮提示框
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<T>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        .. OriginTips,
+        HoverTipFactory.FromPower(InternallyAppliedPower)
+    ];
     
     // 【核心改动 2】定义如何施加这个能力：签名加入了 PlayerChoiceContext。
     // 因为 BaseLib 已经通过 InvertInternalPowerAmount 在底层帮我们把 amount 的正负号处理好了，
