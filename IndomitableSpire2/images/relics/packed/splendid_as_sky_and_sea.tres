@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://lx0cvclox36x"]
+
+[ext_resource type="Texture2D" uid="uid://lyeyf1ky6ku6" path="res://IndomitableSpire2/images/relics/packed/splendid_as_sky_and_sea.png" id="1_bkkja"]
+
+[resource]
+atlas = ExtResource("1_bkkja")
+region = Rect2(0, 0, 90, 90)

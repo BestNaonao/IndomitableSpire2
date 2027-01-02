@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://sahohvw8mrse"]
+
+[ext_resource type="Texture2D" uid="uid://dljtu6bpqvwq8" path="res://IndomitableSpire2/images/relics/packed/for_love_and_peace.png" id="1_3lxyd"]
+
+[resource]
+atlas = ExtResource("1_3lxyd")
+region = Rect2(0, 0, 90, 90)

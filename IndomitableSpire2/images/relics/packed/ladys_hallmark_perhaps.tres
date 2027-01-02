@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://rk2dfxwgg6gx"]
+
+[ext_resource type="Texture2D" uid="uid://bv6nxgq5evkx" path="res://IndomitableSpire2/images/relics/packed/ladys_hallmark_perhaps.png" id="1_a2pyn"]
+
+[resource]
+atlas = ExtResource("1_a2pyn")
+region = Rect2(0, 0, 90, 90)
